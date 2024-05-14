@@ -1,0 +1,3 @@
+mpi-csds_io.lo: csds_io.c /usr/include/stdc-predef.h ../config.h
+/usr/include/stdc-predef.h:
+../config.h:

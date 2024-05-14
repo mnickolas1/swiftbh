@@ -1,0 +1,4 @@
+libswiftsim_la-serial_io.lo: serial_io.c /usr/include/stdc-predef.h \
+ ../config.h
+/usr/include/stdc-predef.h:
+../config.h:

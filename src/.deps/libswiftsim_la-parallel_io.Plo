@@ -1,0 +1,4 @@
+libswiftsim_la-parallel_io.lo: parallel_io.c /usr/include/stdc-predef.h \
+ ../config.h
+/usr/include/stdc-predef.h:
+../config.h:

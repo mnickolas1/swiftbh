@@ -1,0 +1,3 @@
+mpi-single_io.lo: single_io.c /usr/include/stdc-predef.h ../config.h
+/usr/include/stdc-predef.h:
+../config.h:

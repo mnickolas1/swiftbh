@@ -1,0 +1,4 @@
+libswiftsim_la-distributed_io.lo: distributed_io.c \
+ /usr/include/stdc-predef.h ../config.h
+/usr/include/stdc-predef.h:
+../config.h:

@@ -1,0 +1,4 @@
+libswiftsim_la-part_type.lo: part_type.c /usr/include/stdc-predef.h \
+ part_type.h
+/usr/include/stdc-predef.h:
+part_type.h:
