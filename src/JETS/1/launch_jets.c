@@ -88,9 +88,9 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
   const int count = c->hydro.count;
 
   double BH_pos[3];
-  BH_pos[0] = 300;
+  BH_pos[0] = 150;
   BH_pos[1] = 150;
-  BH_pos[2] = 150;
+  BH_pos[2] = 300;
 
   if (c->split) {
     for (int k = 0; k < 8; k++)
