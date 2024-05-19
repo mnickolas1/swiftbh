@@ -1,5 +1,7 @@
 #include <math.h>
 
+#define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
+
 void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   
   const struct engine *e = r->e;
@@ -9,12 +11,12 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   const int count = c->hydro.count;
 
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
-  double dx, dy, dz;
+  //double dx, dy, dz;
 
-  double BH_pos[3];
-  BH_pos[0] = 300;
-  BH_pos[1] = 150;
-  BH_pos[2] = 150;
+  //double BH_pos[3];
+  //BH_pos[0] = 300;
+  //BH_pos[1] = 150;
+  //BH_pos[2] = 150;
 
   if(e->feedback_flag) {  
     if (c->split) {
