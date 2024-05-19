@@ -105,7 +105,10 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
         double radius = sqrt(pow(p->x[0] - BH_pos[0], 2) + pow(p->x[1] - BH_pos[1], 2) + pow(p->x[2] - BH_pos[2], 2));
 
         if(p->flag && radius>10)
-          p->flag = 0;
+          {
+            printf("\n\nLETTING INTERACT, COUNT:%d\n\n", abs(p->flag));
+            p->flag = 0;
+          }
       }
   }      
 }
