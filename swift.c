@@ -511,7 +511,14 @@ int main(int argc, char *argv[]) {
 
 #ifndef SWIFT_DEBUG_THREADPOOL
   if (dump_threadpool) {
-    pretime_messfeedbackI
+     pretime_message(
+        "Error: threadpool dumping is only possible if SWIFT was "
+        "configured with the --enable-threadpool-debugging option.");
+    return 1;
+  }
+#endif
+
+#ifdef WITH_MPI
   if (with_sinks) {
     pretime_message("Error: sink particles are not available yet with MPI.");
     return 1;
