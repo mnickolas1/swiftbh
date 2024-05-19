@@ -681,8 +681,8 @@ struct engine {
 /* JETS */
 double last_feedback_time;
 int feedback_flag;
+double mjet;
 int count;
-int mjet;
 };
 
 /* Function prototypes, engine.c. */
