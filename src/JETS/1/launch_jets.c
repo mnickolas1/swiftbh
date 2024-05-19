@@ -32,6 +32,37 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
           if (p->flag == e->count || p->flag == -e->count)
             {  
               printf("\n\nKICK HAPPENING, COUNT:%d\n\n", e->count);
+              
+              srand(time(NULL));
+
+              double phi, theta;
+
+              // Generate random angles for phi (azimuthal angle) and theta (polar angle)
+              phi = DEG_TO_RAD(rand() % 360);
+              if(rand() % 2 == 0)
+                theta = DEG_TO_RAD(rand() % 21 - 10);
+              else
+                theta = DEG_TO_RAD(rand() % 21 + 170);
+              // Calculate x, y, and z components
+              double x = cos(phi) * sin(theta);
+              double y = sin(phi) * sin(theta);
+              double z = cos(theta);
+
+              if (p->flag == e->count)
+                {
+                  xp->v_full[0] +=  Vj * x;
+                  xp->v_full[1] +=  Vj * y;
+                  xp->v_full[2] +=  Vj * z;
+                }
+                            
+              else if (p->flag == -e->count)
+                {
+                  xp->v_full[0] +=  -Vj * x;
+                  xp->v_full[1] +=  -Vj * y;
+                  xp->v_full[2] +=  -Vj * z;
+                }
+
+              /*
               dx = p->x[0] - BH_pos[0];
               dy = p->x[1] - BH_pos[1];
               dz = p->x[2] - BH_pos[2];
@@ -39,6 +70,8 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
               xp->v_full[0] +=  Vj * dx / sqrt(dx*dx + dy*dy + dz*dz);
               xp->v_full[1] +=  Vj * dy / sqrt(dx*dx + dy*dy + dz*dz);
               xp->v_full[2] +=  Vj * dz / sqrt(dx*dx + dy*dy + dz*dz);
+              */
+
             }
         }
      }   
