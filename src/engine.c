@@ -3428,6 +3428,10 @@ void engine_init(
     csds_init(e->csds, e, params);
   }
 #endif
+
+  /* JETS */
+  e->count = parser_get_param_double(params, "JETS:count");
+  e->mjet  = parser_get_param_double(params, "JETS:mjet");
 }
 
 /**
@@ -4039,7 +4043,7 @@ void jet_in(struct engine *e, int myrank){
 
   double Pj = pow(10,46)*pow(us->UnitTime_in_cgs,3)/us->UnitMass_in_cgs/pow(us->UnitLength_in_cgs,2);
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
-  double Mj = 4.8; //*10^6 Solar Masses
+  double Mj = e->mjet; //*10^6 Solar Masses
 
   if((Pj * (e->time - e->last_feedback_time) >= Mj * Vj*Vj) && (e->feedback_flag == 0) && (e->count)){
     e->feedback_flag = 1;

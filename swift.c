@@ -511,14 +511,7 @@ int main(int argc, char *argv[]) {
 
 #ifndef SWIFT_DEBUG_THREADPOOL
   if (dump_threadpool) {
-    pretime_message(
-        "Error: threadpool dumping is only possible if SWIFT was "
-        "configured with the --enable-threadpool-debugging option.");
-    return 1;
-  }
-#endif
-
-#ifdef WITH_MPI
+    pretime_messfeedbackI
   if (with_sinks) {
     pretime_message("Error: sink particles are not available yet with MPI.");
     return 1;
@@ -1552,7 +1545,6 @@ int main(int argc, char *argv[]) {
     /* JETS */
     e.last_feedback_time = 0;
     e.feedback_flag = 0;
-    e.count = 30253;
 
     /* Compute some stats for the star formation */
     if (with_star_formation) {
