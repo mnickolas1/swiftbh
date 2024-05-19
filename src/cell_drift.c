@@ -245,8 +245,6 @@ void cell_drift_part(struct cell *c, const struct engine *e, int force,
       struct part *const p = &parts[k];
       struct xpart *const xp = &xparts[k];
 
-      //if(p->flag == 1) continue;
-
       /* Ignore inhibited particles */
       if (part_is_inhibited(p, e)) continue;
 
