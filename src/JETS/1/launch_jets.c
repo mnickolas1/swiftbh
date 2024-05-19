@@ -14,9 +14,9 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   //double dx, dy, dz;
 
   //double BH_pos[3];
-  //BH_pos[0] = 300;
+  //BH_pos[0] = 150;
   //BH_pos[1] = 150;
-  //BH_pos[2] = 150;
+  //BH_pos[2] = 300;
 
   if(e->feedback_flag) {  
     if (c->split) {
