@@ -4050,7 +4050,7 @@ void jet_in(struct engine *e, int myrank){
     e->count--;
     
     if (myrank == 0) 
-      printf("\n\nFEEDBACK_IN,  COUNT:%d\n\n", e->count);
+      printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
   }
 }
 
@@ -4061,6 +4061,6 @@ void jet_out(struct engine *e, int myrank){
     e->last_feedback_time = e->time;
 
     if (myrank == 0) 
-      printf("\n\nFEEDBACK_OUT, COUNT:%d\n\n", e->count);
+      printf("\nFEEDBACK_OUT, COUNT:%d\n", e->count);
   }
 }

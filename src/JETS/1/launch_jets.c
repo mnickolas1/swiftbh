@@ -33,7 +33,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
 
           if (p->flag == e->count || p->flag == -e->count)
             {  
-              printf("\n\nKICK HAPPENING, COUNT:%d\n\n", e->count);
+              printf("\nKICK HAPPENING, COUNT:%d\n", e->count);
               
               srand(time(NULL));
 
@@ -106,7 +106,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
 
         if(p->flag && radius>10)
           {
-            printf("\n\nLETTING INTERACT, COUNT:%d\n\n", abs(p->flag));
+            printf("\nLETTING INTERACT, COUNT:%d\n", abs(p->flag));
             p->flag = 0;
           }
       }
