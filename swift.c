@@ -1550,8 +1550,8 @@ int main(int argc, char *argv[]) {
                   restart_file, &reparttype);
                     
     /* JETS */
-    e.last_feedback_time = 0;
-    e.feedback_flag = 0;
+    e.feedback_count = 1;
+    e.feedback_flag  = -1;
 
     /* Compute some stats for the star formation */
     if (with_star_formation) {

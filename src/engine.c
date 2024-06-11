@@ -4045,22 +4045,22 @@ void jet_in(struct engine *e, int myrank){
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
   double Mj = e->mjet; //*10^6 Solar Masses
 
-  if((Pj * (e->time - e->last_feedback_time) >= Mj * Vj*Vj) && (e->feedback_flag == 0) && (e->count)){
+  if((Pj * (e->time) >= e->feedback_count * Mj * Vj*Vj) && (e->feedback_flag < 0) && (e->count)){
     e->feedback_flag = 1;
     e->count--;
     
-    if (myrank == 0) 
-      printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
+    //if (myrank == 0) 
+      //printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
   }
 }
 
 void jet_out(struct engine *e, int myrank){
   
   if(e->feedback_flag){
-    e->feedback_flag = 0;
-    e->last_feedback_time = e->time;
+    e->feedback_flag = -1;
+    e->feedback_count++;
 
-    if (myrank == 0) 
-      printf("\nFEEDBACK_OUT, COUNT:%d\n", e->count);
+    //if (myrank == 0) 
+      //printf("\nFEEDBACK_OUT, COUNT:%d\n", e->count);
   }
 }

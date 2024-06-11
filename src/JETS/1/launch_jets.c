@@ -18,7 +18,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   //BH_pos[1] = 150;
   //BH_pos[2] = 300;
 
-  if(e->feedback_flag) {  
+  if(e->feedback_flag > 0) {  
     if (c->split) {
       for (int k = 0; k < 8; k++)
         if (c->progeny[k] != NULL) runner_do_kick_virtual_parts(r, c->progeny[k]);
@@ -33,7 +33,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
 
           if (p->flag == e->count || p->flag == -e->count)
             {  
-              printf("\nKICK HAPPENING, COUNT:%d\n", e->count);
+              printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
               
               srand(time(NULL));
 
@@ -106,7 +106,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
 
         if(p->flag && radius>10)
           {
-            printf("\nLETTING INTERACT, COUNT:%d\n", abs(p->flag));
+            printf("\nDestroying Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, abs(p->flag));
             p->flag = 0;
           }
       }

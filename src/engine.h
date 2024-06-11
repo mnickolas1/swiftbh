@@ -679,7 +679,7 @@ struct engine {
 #endif
 
 /* JETS */
-double last_feedback_time;
+double feedback_count;
 int feedback_flag;
 double mjet;
 int count;
