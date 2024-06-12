@@ -33,7 +33,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
 
           if (p->flag == e->count || p->flag == -e->count)
             {  
-              printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
+              if(p->flag == e->count) printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
               
               srand(time(NULL));
 
