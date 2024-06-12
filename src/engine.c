@@ -4056,7 +4056,7 @@ void jet_in(struct engine *e, int myrank){
 
 void jet_out(struct engine *e, int myrank){
   
-  if(e->feedback_flag){
+  if(e->feedback_flag > 0){
     e->feedback_flag = -1;
     e->feedback_count++;
 
