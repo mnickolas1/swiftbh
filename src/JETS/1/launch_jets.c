@@ -106,7 +106,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
 
         if(p->flag && radius>10)
           {
-            printf("\nDestroying Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, abs(p->flag));
+            printf("\nDestroying Particles -> Count:%d\n", abs(p->flag));
             p->flag = 0;
           }
       }
