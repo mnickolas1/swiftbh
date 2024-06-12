@@ -3429,7 +3429,6 @@ void engine_init(
   }
 #endif
 
-  /* JETS */
   e->count = parser_get_param_double(params, "JETS:count");
   e->mjet  = parser_get_param_double(params, "JETS:mjet");
 }
