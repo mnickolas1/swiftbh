@@ -73,14 +73,29 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
     double time, const struct external_potential* potential,
     const struct phys_const* const phys_const, struct gpart* g) {
 
-  const float gh = g->x[0] * potential->g[0] + g->x[1] * potential->g[1] +
-                   g->x[2] * potential->g[2];
-  const float pot = -gh / 3.f;
+  double rc   = 10;
+  double beta = 0.38;  
+  
+  double gamma_minus_one = 5. / 3. - 1.;
+  double boltzmann = 1.38065e-16;
+  double protonmass = 1.6726e-24;
+  double UnitLength = 3.086e21;
+  double UnitTime = 3.086e16;
+   
+  double u   = pow(10, 7) * boltzmann / gamma_minus_one / protonmass / 0.6 / 
+    (UnitLength*UnitLength/UnitTime/UnitTime);
+  
+  double r, dx, dy, dz;
+  
+  dx = g->x[0] - 150;
+  dy = g->x[1] - 150;
+  dz = g->x[2] - 300;
+  
+  r = sqrtf(dx * dx + dy * dy + dz * dz);
 
-  g->a_grav[0] += potential->g[0];
-  g->a_grav[1] += potential->g[1];
-  g->a_grav[2] += potential->g[2];
-  gravity_add_comoving_potential(g, pot);
+  g->a_grav[0] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dx/4.301744;
+  g->a_grav[1] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dy/4.301744;
+  g->a_grav[2] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dz/4.301744;
 }
 
 /**
