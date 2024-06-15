@@ -48,6 +48,10 @@ Scheduler:
   
 Restarts:
   delta_hours:          1000
+
+# External potential parameters
+ConstantPotential:
+  g_cgs:                [0,0,0]
   
 JETS: 
   count:                50000                   
