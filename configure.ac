@@ -2347,34 +2347,6 @@ case "$with_gamma" in
    ;;
 esac
 
-# Adaptive softening
-AC_ARG_WITH([adaptive-softening],
-   [AS_HELP_STRING([--with-adaptive-softening=<yes/no>],
-      [Adaptive softening @<:@no, yes, default: no@:>@]
-   )],
-   [with_adaptive_softening="$withval"],
-   [with_adaptive_softening="no"]
-)
-case "$with_adaptive_softening" in
-   no)
-      AC_DEFINE([FIXED_SOFTENING], [1], [No adaptive softening])
-   ;;
-   yes)
-      AC_DEFINE([ADAPTIVE_SOFTENING], [1], [Adaptive softening])
-   ;;
-   *)
-      AC_MSG_ERROR([Unknown adaptive softening: $with_adaptive_softening])
-   ;;
-esac
-# Verify that the configuration is allowed
-if test "x$with_adaptive_softening" = "xyes" -a "$with_kernel" != "wendland-C2"; then
-  AC_MSG_ERROR([Adaptive softening scheme requires the usage of the Wendland-C2 kernel!])
-fi
-if test "x$with_adaptive_softening" = "xyes" -a "$with_gravity" != "with-multi-softening"; then
-  AC_MSG_ERROR([Adaptive softening scheme requires the usage of the multi-softening gravity scheme!])
-fi
-
-
 #  Riemann solver
 AC_ARG_WITH([riemann-solver],
    [AS_HELP_STRING([--with-riemann-solver=<solver>],
@@ -2770,7 +2742,7 @@ esac
 # Forcing terms
 AC_ARG_WITH([forcing],
    [AS_HELP_STRING([--with-forcing=<term>],
-      [Hydrodynamics forcing terms @<:@none, roberts-flow, roberts-flow-acceleration , abc-flowdefault: none@:>@]
+      [Hydrodynamics forcing terms @<:@none, roberts-flow, roberts-flow-acceleration default: none@:>@]
    )],
    [with_forcing="$withval"],
    [with_forcing="none"]
@@ -2784,9 +2756,6 @@ case "$with_forcing" in
    ;;
    roberts-flow-acceleration)
       AC_DEFINE([FORCING_ROBERTS_FLOW_ACCELERATION], [1], [Roberts' flow external forcing terms entering the equations as an acceleration term])
-   ;;
-   abc-flow)
-      AC_DEFINE([FORCING_ABC_FLOW], [1], [ABC flow external forcing terms])
    ;;
    *)
       AC_MSG_ERROR([Unknown external forcing term: $with_forcing])
@@ -3060,6 +3029,26 @@ case "$with_rt" in
    ;;
 esac
 
+AC_ARG_WITH([JETS],
+   [AS_HELP_STRING([--with-JETS=<model>],
+      [JETS model to use @<:@none, 1: none@:>@]
+   )],
+   [with_JETS="$withval"],
+   [with_JETS="none"]
+)
+
+case "$with_JETS" in
+   none)
+      AC_DEFINE([JETS_NONE], [1], [No JETS model])
+   ;;
+   1)
+      AC_DEFINE([JETS_1], [1], [JETS_1 model])
+   ;;
+   *)
+      AC_MSG_ERROR([Unknown JETS model: $with_JETS])
+   ;;
+esac
+
 
 # Check for git, needed for revision stamps.
 AC_PATH_PROG([GIT_CMD], [git])
@@ -3089,9 +3078,6 @@ AM_CONDITIONAL([HAVEEAGLEKINETICFEEDBACK], [test "$with_feedback" = "EAGLE-kinet
 
 # check if using grackle cooling
 AM_CONDITIONAL([HAVEGRACKLECOOLING], [test "$with_cooling" = "grackle"])
-
-# check if using EAGLE floor
-AM_CONDITIONAL([HAVEEAGLEFLOOR], [test "$with_entropy_floor" = "EAGLE"])
 
 # check if using gear feedback
 AM_CONDITIONAL([HAVEGEARFEEDBACK], [test "$with_feedback" = "GEAR"])
@@ -3210,7 +3196,6 @@ AC_MSG_RESULT([
    Adiabatic index    : $with_gamma
    Riemann solver     : $with_riemann
    SPMHD scheme       : $with_spmhd
-   Adaptive softening : $with_adaptive_softening
 
    Gravity scheme      : $with_gravity
    Multipole order     : $with_multipole_order
