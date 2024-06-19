@@ -1018,6 +1018,8 @@ void io_duplicate_hydro_gparts_mapper(void* restrict data, int Ngas,
 
     gparts[i + Ndm].mass = hydro_get_mass(&parts[i]);
 
+    gparts[i+ Ndm].flag = parts[i].flag;
+
     /* Set gpart type */
     gparts[i + Ndm].type = swift_type_gas;
 

@@ -73,6 +73,8 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
     double time, const struct external_potential* potential,
     const struct phys_const* const phys_const, struct gpart* g) {
 
+  if(g->flag) return;
+  
   double rc   = 10;
   double beta = 0.38;  
   
@@ -92,8 +94,6 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
   dz = g->x[2] - 300;
   
   r = sqrtf(dx * dx + dy * dy + dz * dz);
-
-  if(g->flag) return;
 
   g->a_grav[0] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dx/4.301744;
   g->a_grav[1] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dy/4.301744;
