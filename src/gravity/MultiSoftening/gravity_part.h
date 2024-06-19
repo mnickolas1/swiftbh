@@ -41,6 +41,9 @@ struct gpart {
   /*! Particle acceleration from the mesh. */
   float a_grav_mesh[3];
 
+  /*! Feedback flag */
+  int flag;
+
 #ifndef SWIFT_GRAVITY_NO_POTENTIAL
 
   /*! Gravitational potential from the tree.*/

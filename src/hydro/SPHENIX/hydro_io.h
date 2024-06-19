@@ -43,7 +43,7 @@ INLINE static void hydro_read_particles(struct part* parts,
                                         struct io_props* list,
                                         int* num_fields) {
 
-  *num_fields = 9;
+  *num_fields = 10;
 
   /* List what we want to read */
   list[0] = io_make_input_field("Coordinates", DOUBLE, 3, COMPULSORY,
@@ -63,7 +63,9 @@ INLINE static void hydro_read_particles(struct part* parts,
   list[7] = io_make_input_field("Density", FLOAT, 1, OPTIONAL,
                                 UNIT_CONV_DENSITY, parts, rho);
   list[8] = io_make_input_field("Flag", INT, 1, OPTIONAL,
-                                UNIT_CONV_NO_UNITS, parts, flag);                        
+                                UNIT_CONV_NO_UNITS, parts, flag);
+  list[9] = io_make_input_field("GFlag", INT, 1, OPTIONAL,
+                                UNIT_CONV_NO_UNITS, gparts, flag);                         
 }
 
 INLINE static void convert_S(const struct engine* e, const struct part* p,

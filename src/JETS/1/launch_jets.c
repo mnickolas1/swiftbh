@@ -108,6 +108,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
           {
             printf("\nDestroying Particles -> Count:%d\n", abs(p->flag));
             p->flag = 0;
+            p->gpart->flag = 0;
           }
       }
   }      

@@ -93,6 +93,8 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
   
   r = sqrtf(dx * dx + dy * dy + dz * dz);
 
+  if(g->flag) return;
+
   g->a_grav[0] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dx/4.301744;
   g->a_grav[1] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dy/4.301744;
   g->a_grav[2] += -3 * beta * u * gamma_minus_one / (r*r + rc*rc) * dz/4.301744;
