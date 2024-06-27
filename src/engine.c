@@ -21,6 +21,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
 
 /* Config parameters. */
 #include <config.h>
@@ -1132,7 +1133,6 @@ int engine_estimate_nr_tasks(const struct engine *e) {
     n1 += 2;
 #endif
   }
-    /* JETS */
     n1 += 1;
 
 #ifdef WITH_MPI

@@ -21,6 +21,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
 
 /* Config parameters. */
 #include <config.h>
@@ -1650,7 +1651,6 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
         scheduler_addunlock(s, c->hydro.end_force, c->super->kick2);
       }
 
-      /* JETS */
       c->hydro.kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
                               0, c, NULL);
       c->hydro.let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,

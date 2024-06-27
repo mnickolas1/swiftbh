@@ -21,6 +21,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
+
 #ifndef SWIFT_ENGINE_H
 #define SWIFT_ENGINE_H
 
@@ -678,7 +680,6 @@ struct engine {
   int force_checks_snapshot_flag;
 #endif
 
-/* JETS */
 int feedback_count;
 int feedback_flag;
 double mjet;
@@ -797,7 +798,6 @@ int engine_dump_restarts(struct engine *e, int drifted_all, int force);
 /* dev/debug */
 void engine_dump_diagnostic_data(struct engine *e);
 
-/* JETS */
 void jet_in(struct engine *e, int myrank);
 void jet_out(struct engine *e, int myrank);
 

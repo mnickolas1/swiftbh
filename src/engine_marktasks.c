@@ -21,6 +21,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
 
 /* Config parameters. */
 #include <config.h>
@@ -1613,7 +1614,6 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       if (cell_is_active_hydro(t->ci, e)) scheduler_activate(s, t);
     }
 
-    /* JETS */
     else if (t_type == task_type_kick_virtual_parts) {
       scheduler_activate(s, t);
     }

@@ -17,6 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
 
 /* Before including this file, define FUNCTION, which is the
    name of the interaction function. This creates the interaction functions

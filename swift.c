@@ -21,6 +21,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
 
 /* Config parameters. */
 #include <config.h>
@@ -1549,7 +1550,6 @@ int main(int argc, char *argv[]) {
                   nr_threads, nr_pool_threads, with_aff, talking, restart_dir,
                   restart_file, &reparttype);
                     
-    /* JETS */
     e.feedback_count = 1;
     e.feedback_flag  = -1;
 
