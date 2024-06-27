@@ -1,3 +1,5 @@
+/* JETS */
+
 #include <config.h>
 
 #if defined(JETS_NONE)

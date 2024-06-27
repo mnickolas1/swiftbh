@@ -2193,7 +2193,7 @@ void engine_init_particles(struct engine *e, int flag_entropy_ICs,
       if (s->parts[k].time_bin == time_bin_not_created) continue;
 
       /* Skip jet particles */
-      if (s->parts[k].flag) continue;
+      //if (s->parts[k].flag) continue;
 
       if (prev_x[0] == s->parts[k].x[0] && prev_x[1] == s->parts[k].x[1] &&
           prev_x[2] == s->parts[k].x[2]) {
