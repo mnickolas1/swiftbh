@@ -1719,7 +1719,8 @@ int main(int argc, char *argv[]) {
   int force_stop = 0;
   for (int j = 0; !engine_is_done(&e) && e.step - 1 != nsteps && !force_stop;
        j++) {
-       
+
+    /* initialize jet feedback */       
     jet_in(&e, myrank);
 
     /* Reset timers */
@@ -1797,7 +1798,8 @@ int main(int argc, char *argv[]) {
       threadpool_reset_log(&e.threadpool);
     }
 #endif
-      
+
+      /* finalize jet feedback */        
       jet_out(&e, myrank);
   }
 

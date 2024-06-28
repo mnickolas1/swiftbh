@@ -1651,11 +1651,12 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
         scheduler_addunlock(s, c->hydro.end_force, c->super->kick2);
       }
 
+      /* make jet tasks */
       c->hydro.kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
                               0, c, NULL);
       c->hydro.let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,
                               0, c, NULL);
-                              
+      /* unlock jet tasks */                              
       scheduler_addunlock(s, c->super->kick2, c->hydro.kick_virtual_parts);
 
       scheduler_addunlock(s, c->hydro.kick_virtual_parts, c->hydro.let_interact);

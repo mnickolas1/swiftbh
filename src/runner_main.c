@@ -126,6 +126,7 @@
 #include "runner_doiact_hydro.h"
 #include "runner_doiact_undef.h"
 
+/* include jet file */
 #include "launch_jets.c"
 
 /**

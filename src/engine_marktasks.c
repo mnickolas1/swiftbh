@@ -1614,6 +1614,7 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       if (cell_is_active_hydro(t->ci, e)) scheduler_activate(s, t);
     }
 
+    /* activate jet tasks */
     else if (t_type == task_type_kick_virtual_parts) {
       scheduler_activate(s, t);
     }

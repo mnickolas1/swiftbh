@@ -3,7 +3,7 @@
 #include <math.h>
 
 #define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
-
+/* function to kick virtual particles */
 void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   
   const struct engine *e = r->e;
@@ -82,7 +82,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   }
   return;
 }
-
+/* function to let virtual particles interact */
 void runner_do_let_interact(struct runner *r, struct cell *c){
 
   //const struct engine *e = r->e;

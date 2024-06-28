@@ -750,7 +750,7 @@ void DOPAIR_SUBSET(struct runner *r, struct cell *restrict ci,
       const float hig2 = hi * hi * kernel_gamma2;
       const double di = hi * kernel_gamma + dxj + pix * runner_shift[sid][0] +
                         piy * runner_shift[sid][1] + piz * runner_shift[sid][2];
-
+      /* skip jet particles */
       if(pi->flag) continue;
 
       /* Loop over the parts in cj. */
@@ -758,7 +758,7 @@ void DOPAIR_SUBSET(struct runner *r, struct cell *restrict ci,
 
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts_j[sort_j[pjd].i];
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */
@@ -820,7 +820,7 @@ void DOPAIR_SUBSET(struct runner *r, struct cell *restrict ci,
       const float hig2 = hi * hi * kernel_gamma2;
       const double di = -hi * kernel_gamma - dxj + pix * runner_shift[sid][0] +
                         piy * runner_shift[sid][1] + piz * runner_shift[sid][2];
-
+      /* skip jet particles */
       if(pi->flag) continue;
 
       /* Loop over the parts in cj. */
@@ -828,7 +828,7 @@ void DOPAIR_SUBSET(struct runner *r, struct cell *restrict ci,
 
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts_j[sort_j[pjd].i];
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */
@@ -985,7 +985,7 @@ void DOSELF_SUBSET(struct runner *r, struct cell *restrict ci,
                           (float)(pi->x[2] - ci->loc[2])};
     const float hi = pi->h;
     const float hig2 = hi * hi * kernel_gamma2;
-
+    /* skip jet particles */
     if(pi->flag) continue;
 
 #ifdef SWIFT_DEBUG_CHECKS
@@ -997,7 +997,7 @@ void DOSELF_SUBSET(struct runner *r, struct cell *restrict ci,
 
       /* Get a pointer to the jth particle. */
       struct part *restrict pj = &parts_j[pjd];
-
+      /* skip jet particles */
       if(pj->flag) continue;
 
       /* Skip oneself */
@@ -1139,7 +1139,7 @@ void DOPAIR1(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
       struct part *restrict pi = &parts_i[sort_i[pid].i];
       const float hi = pi->h;
       
-      /* jet particles */
+      /* skip jet particles */
       if(pi->flag) continue;
 
       /* Skip inactive particles */
@@ -1161,7 +1161,7 @@ void DOPAIR1(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
         /* Recover pj */
         struct part *pj = &parts_j[sort_j[pjd].i];
 
-        /* jet particles */
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */
@@ -1244,7 +1244,7 @@ void DOPAIR1(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
       /* Get a hold of the jth part in cj. */
       struct part *pj = &parts_j[sort_j[pjd].i];
       const float hj = pj->h;
-
+      /* skip jet particles */
       if(pj->flag) continue;
 
       /* Skip inactive particles */
@@ -1265,7 +1265,7 @@ void DOPAIR1(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
 
         /* Recover pi */
         struct part *pi = &parts_i[sort_i[pid].i];
-
+        /* skip jet particles */
         if(pi->flag) continue;
 
         /* Skip inhibited particles. */
@@ -1555,7 +1555,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
 
     /* Get a hold of the ith part in ci. */
     struct part *pi = &parts_i[sort_i[pid].i];
-
+    /* skip jet particles */
     if(pi->flag) continue;
 
     /* Skip inhibited particles. */
@@ -1589,7 +1589,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
          * the cell thinks all the particles are active (because of the
          * ti_end_max), particles may have nevertheless been inhibted by BH
          * swallowing in the mean time. */
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         if (part_is_inhibited(pj, e)) continue;
@@ -1671,7 +1671,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
 
         /* Recover pj */
         struct part *pj = &parts_j[sort_j[pjd].i];
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */
@@ -1775,7 +1775,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
 
     /* Get a hold of the jth part in cj. */
     struct part *pj = &parts_j[sort_j[pjd].i];
-
+    /* skip jet particles */
     if(pj->flag) continue;
 
     /* Skip inhibited particles. */
@@ -1809,7 +1809,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
          * the cell thinks all the particles are active (because of the
          * ti_end_max), particles may have nevertheless been inhibted by BH
          * swallowing in the mean time. */
-
+        /* skip jet particles */
         if(pi->flag) continue;
 
         if (part_is_inhibited(pi, e)) continue;
@@ -1892,7 +1892,7 @@ void DOPAIR2(struct runner *r, struct cell *ci, struct cell *cj, const int sid,
 
         /* Recover pi */
         struct part *pi = &parts_i[sort_i[pid].i];
-
+        /* skip jet particles */
         if(pi->flag) continue;
 
         /* Skip inhibited particles. */
@@ -2133,7 +2133,7 @@ void DOSELF1(struct runner *r, struct cell *restrict c) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts[pid];
-
+    /* skip jet particles */
     if(pi->flag) continue;
 
     /* Skip inhibited particles. */
@@ -2154,7 +2154,7 @@ void DOSELF1(struct runner *r, struct cell *restrict c) {
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts[indt[pjd]];
         const float hj = pj->h;
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
 #if defined(SWIFT_DEBUG_CHECKS) && defined(DO_DRIFT_DEBUG_CHECKS)
@@ -2206,7 +2206,7 @@ void DOSELF1(struct runner *r, struct cell *restrict c) {
 
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts[pjd];
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */
@@ -2381,7 +2381,7 @@ void DOSELF2(struct runner *r, struct cell *restrict c) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts[pid];
-
+    /* skip jet particles */
     if(pi->flag) continue;
 
     /* Skip inhibited particles. */
@@ -2402,7 +2402,7 @@ void DOSELF2(struct runner *r, struct cell *restrict c) {
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts[indt[pjd]];
         const float hj = pj->h;
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Compute the pairwise distance. */
@@ -2454,7 +2454,7 @@ void DOSELF2(struct runner *r, struct cell *restrict c) {
 
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts[pjd];
-
+        /* skip jet particles */
         if(pj->flag) continue;
 
         /* Skip inhibited particles. */

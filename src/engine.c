@@ -2192,7 +2192,7 @@ void engine_init_particles(struct engine *e, int flag_entropy_ICs,
       /* Ignore fake buffer particles for on-the-fly creation */
       if (s->parts[k].time_bin == time_bin_not_created) continue;
 
-      /* Skip jet particles */
+      /* Skip particles set for kicking */
       //if (s->parts[k].flag) continue;
 
       if (prev_x[0] == s->parts[k].x[0] && prev_x[1] == s->parts[k].x[1] &&
@@ -3429,6 +3429,7 @@ void engine_init(
   }
 #endif
 
+  /* read parameters */
   e->count = parser_get_param_double(params, "JETS:count");
   e->mjet  = parser_get_param_double(params, "JETS:mjet");
 }
@@ -4036,6 +4037,7 @@ void engine_struct_restore(struct engine *e, FILE *stream) {
   e->forcerepart = 0;
 }
 
+/* function to initialize jet feedback */
 void jet_in(struct engine *e, int myrank){
 
   const struct unit_system *us = e->internal_units;
@@ -4053,6 +4055,7 @@ void jet_in(struct engine *e, int myrank){
   }
 }
 
+/* function to finalize jet feedback */
 void jet_out(struct engine *e, int myrank){
   
   if(e->feedback_flag > 0){
