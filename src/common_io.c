@@ -1018,7 +1018,8 @@ void io_duplicate_hydro_gparts_mapper(void* restrict data, int Ngas,
     gparts[i + Ndm].v_full[2] = parts[i].v[2];
 
     gparts[i + Ndm].mass = hydro_get_mass(&parts[i]);
-
+    
+    /* set flag for gparts */
     gparts[i+ Ndm].flag = parts[i].flag;
 
     /* Set gpart type */

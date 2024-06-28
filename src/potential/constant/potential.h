@@ -71,6 +71,7 @@ __attribute__((always_inline)) INLINE static float external_gravity_timestep(
  * @param phys_const The physical constants in internal units.
  * @param g Pointer to the g-particle data.
  */
+ /* define potential for stratified rho jets */
 __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
     double time, const struct external_potential* potential,
     const struct phys_const* const phys_const, struct gpart* g) {

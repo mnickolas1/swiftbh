@@ -1171,7 +1171,8 @@ void runner_do_ghost(struct runner *r, struct cell *c, int timer) {
         /* Get a direct pointer on the part. */
         struct part *p = &parts[pid[i]];
         struct xpart *xp = &xparts[pid[i]];
-
+        
+        /* skip jet particles */
         if (p->flag) continue;
 
 #ifdef SWIFT_DEBUG_CHECKS

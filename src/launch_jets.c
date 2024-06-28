@@ -1,7 +1,7 @@
 /* JETS */
 
 #include <config.h>
-
+/* pick jet model */
 #if defined(JETS_NONE)
 #include "./JETS/Default/launch_jets.c"
 #elif defined(JETS_1)
