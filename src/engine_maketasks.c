@@ -1661,7 +1661,7 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
 
       scheduler_addunlock(s, c->hydro.kick_virtual_parts, c->hydro.let_interact);
       
-      scheduler_addunlock(s, c->hydro.let_interact, c->super->timestep);
+      //scheduler_addunlock(s, c->hydro.let_interact, c->super->timestep);
 
       /* Subgrid tasks: feedback */
       if (with_feedback) {
@@ -2726,6 +2726,17 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         scheduler_addunlock(sched, t_rt_transport,
                             ci->hydro.super->rt.rt_transport_out);
       }
+
+      /* Add task for feedback loop */
+      t_feedback_loop = scheduler_addtask(sched, task_type_self, task_subtype_feedback_loop,
+                                 flags, 0, ci, NULL);
+
+      /* Link the task to the cells */
+      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+
+      /* Create the task dependencies */
+      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
+      scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
 
     /* Otherwise, pair interaction? */
