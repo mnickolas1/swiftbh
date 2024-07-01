@@ -110,6 +110,9 @@ struct cell_hydro {
 
     /*! Jet task for letting particles interact */
     struct task *let_interact;
+
+    /*! Task for neighbour feedback */
+    struct link *feedback_loop;
     
     /*! Last (integer) time the cell's part were drifted forward in time. */
     integertime_t ti_old_part;

@@ -167,6 +167,7 @@ const char *subtaskID_names[task_subtype_count] = {
     "sink_do_gas_swallow",
     "rt_gradient",
     "rt_transport",
+    "feedback_loop",
 };
 
 const char *task_category_names[task_category_count] = {
