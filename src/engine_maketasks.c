@@ -2728,14 +2728,14 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                             ci->hydro.super->rt.rt_transport_out);
       }
 
-      /* Add task for feedback loop */
+      /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_self, task_subtype_feedback_loop,
                                  flags, 0, ci, NULL);
 
-      /* Link the task to the cells */
+      /* link the task to the cells */
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
 
-      /* Create the task dependencies */
+      /* create the task dependencies */
       scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
       scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
@@ -2964,7 +2964,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         }
       }
       
-      /* Add task for feedback loop */
+      /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop,
                       flags, 0, ci, cj);
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
@@ -3569,14 +3569,14 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                             ci->hydro.super->rt.rt_transport_out);
       }
 
-      /* Add task for feedback loop */
+      /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_sub_self, task_subtype_feedback_loop,
                                  flags, 0, ci, NULL);
 
-      /* Link the task to the cells */
+      /* link the task to the cells */
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
 
-      /* Create the task dependencies */
+      /* create the task dependencies */
       scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
       scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
@@ -3816,7 +3816,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         }
       }
 
-      /* Add task for feedback loop */
+      /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop,
                       flags, 0, ci, cj);
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
