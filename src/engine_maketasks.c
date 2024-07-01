@@ -1652,16 +1652,16 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
       }
 
       /* make jet tasks */
-      c->hydro.kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
+      c->kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
                               0, c, NULL);
-      c->hydro.let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,
+      c->let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,
                               0, c, NULL);
       /* unlock jet tasks */                              
-      scheduler_addunlock(s, c->super->kick2, c->hydro.kick_virtual_parts);
+      scheduler_addunlock(s, c->super->kick2, c->kick_virtual_parts);
 
-      scheduler_addunlock(s, c->hydro.kick_virtual_parts, c->hydro.let_interact);
+      scheduler_addunlock(s, c->kick_virtual_parts, c->let_interact);
       
-      //scheduler_addunlock(s, c->hydro.let_interact, c->super->timestep);
+      //scheduler_addunlock(s, c->let_interact, c->super->timestep);
 
       /* Subgrid tasks: feedback */
       if (with_feedback) {
@@ -2443,6 +2443,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
   struct task *t_rt_transport = NULL;
   struct task *t_sink_do_sink_swallow = NULL;
   struct task *t_sink_do_gas_swallow = NULL;
+  struct task *t_feedback_loop = NULL;
 
   for (int ind = 0; ind < num_elements; ind++) {
 
@@ -2735,7 +2736,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
 
       /* Create the task dependencies */
-      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
+      scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
       scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
 
@@ -2962,6 +2963,12 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                               t_rt_gradient);
         }
       }
+      
+      /* Add task for feedback loop */
+      t_feedback_loop = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop,
+                      flags, 0, ci, cj);
+      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &cj->feedback_loop, t_feedback_loop);
 
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
@@ -3100,6 +3107,9 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           scheduler_addunlock(sched, t_rt_transport,
                               ci->hydro.super->rt.rt_transport_out);
         }
+
+        scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+        scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
 
       } else /*(ci->nodeID != nodeID) */ {
         if (with_feedback) {
@@ -3266,6 +3276,9 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
               (bcount_i > 0 || bcount_j > 0)) {
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
+
+          scheduler_addunlock(sched, cj->let_interact, t_feedback_loop);
+          scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
         }
 
       } else /*(cj->nodeID != nodeID) */ {
@@ -3555,6 +3568,17 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         scheduler_addunlock(sched, t_rt_transport,
                             ci->hydro.super->rt.rt_transport_out);
       }
+
+      /* Add task for feedback loop */
+      t_feedback_loop = scheduler_addtask(sched, task_type_sub_self, task_subtype_feedback_loop,
+                                 flags, 0, ci, NULL);
+
+      /* Link the task to the cells */
+      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+
+      /* Create the task dependencies */
+      scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+      scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
 
     /* Otherwise, sub-pair interaction? */
@@ -3792,6 +3816,12 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         }
       }
 
+      /* Add task for feedback loop */
+      t_feedback_loop = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop,
+                      flags, 0, ci, cj);
+      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &cj->feedback_loop, t_feedback_loop);
+
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
 
@@ -3929,6 +3959,10 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           scheduler_addunlock(sched, t_rt_transport,
                               ci->hydro.super->rt.rt_transport_out);
         }
+         
+        scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+        scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
+
       } else /* ci->nodeID != nodeID */ {
 
         if (with_feedback) {
@@ -4093,6 +4127,10 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
               (bcount_i > 0 || bcount_j > 0)) {
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
+
+          scheduler_addunlock(sched, cj->let_interact, t_feedback_loop);
+          scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
+
         }
       } else /* cj->nodeID != nodeID */ {
         if (with_feedback) {
