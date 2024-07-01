@@ -364,6 +364,11 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       else if (t_subtype == task_subtype_rt_transport) {
         if (ci_active_rt) scheduler_activate(s, t);
       }
+      
+      /* activate loop task */
+      else if (t_subtype == task_subtype_feedback_loop) {
+        scheduler_activate(s, t);
+      }
 
 #ifdef SWIFT_DEBUG_CHECKS
       else {
@@ -1453,6 +1458,11 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
           }
         }
 #endif
+      }
+      
+      /* activate loop task */
+      else if (t_subtype == task_subtype_feedback_loop) {
+        scheduler_activate(s, t);
       }
     }
 
