@@ -17,6 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+ /* JETS */
+ 
 #ifndef SWIFT_SPHENIX_HYDRO_IO_H
 #define SWIFT_SPHENIX_HYDRO_IO_H
 

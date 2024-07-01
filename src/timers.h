@@ -19,6 +19,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+ /* JETS */
+ 
 #ifndef SWIFT_TIMERS_H
 #define SWIFT_TIMERS_H
 
