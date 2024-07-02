@@ -1,5 +1,7 @@
 /* JETS */
 
+/* declare macros for the feedback loop */
+
 #define PASTE(x, y) x##_##y
 
 #define _DOSELF1_BRANCH_NEW(f) PASTE(runner_doself_branch, f)

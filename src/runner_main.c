@@ -128,7 +128,7 @@
 
 /* include jet file */
 #include "launch_jets.c"
-/* Import the feedback loop functions. */
+/* Import the feedback loop functions */
 #define FUNCTION feedback_loop
 #define FUNCTION_TASK_LOOP TASK_LOOP_FEEDBACK_LOOP
 #include "runner_doiact_feedback_loop.h"
