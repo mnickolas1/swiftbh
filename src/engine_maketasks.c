@@ -1652,16 +1652,16 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
       }
 
       /* make jet tasks */
-      c->kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
+      c->hydro.kick_virtual_parts = scheduler_addtask(s, task_type_kick_virtual_parts, task_subtype_none, 0,
                               0, c, NULL);
-      c->let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,
+      c->hydro.let_interact = scheduler_addtask(s, task_type_let_interact, task_subtype_none, 0,
                               0, c, NULL);
       /* unlock jet tasks */                              
-      scheduler_addunlock(s, c->super->kick2, c->kick_virtual_parts);
+      scheduler_addunlock(s, c->super->kick2, c->hydro.kick_virtual_parts);
 
-      scheduler_addunlock(s, c->kick_virtual_parts, c->let_interact);
+      scheduler_addunlock(s, c->hydro.kick_virtual_parts, c->hydro.let_interact);
       
-      //scheduler_addunlock(s, c->let_interact, c->super->timestep);
+      //scheduler_addunlock(s, c->hydro.let_interact, c->super->timestep);
 
       /* Subgrid tasks: feedback */
       if (with_feedback) {
@@ -2736,7 +2736,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
 
       /* create the task dependencies */
-      scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
       scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
 
