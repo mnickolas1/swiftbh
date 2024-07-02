@@ -20,6 +20,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+ /* JETS */
+
 #ifndef SWIFT_RUNNER_H
 #define SWIFT_RUNNER_H
 
@@ -48,6 +50,7 @@ struct task;
 #define TASK_LOOP_STARS_PREP2 10
 #define TASK_LOOP_RT_GRADIENT 11
 #define TASK_LOOP_RT_TRANSPORT 12
+#define TASK_LOOP_FEEDBACK_LOOP 13
 
 /**
  * @brief A struct representing a runner's thread and its data.
