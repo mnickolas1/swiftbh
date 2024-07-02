@@ -2271,6 +2271,7 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
       case task_type_cooling:
         cost = wscale * count_i;
         break;
+      /* weights for jet tasks */
       case task_type_kick_virtual_parts:
         cost = wscale * count_i;
         break;
