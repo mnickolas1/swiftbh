@@ -2733,7 +2733,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                                  flags, 0, ci, NULL);
 
       /* link the task to the cells */
-      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
 
       /* create the task dependencies */
       scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
@@ -2967,8 +2967,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop,
                       flags, 0, ci, cj);
-      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
-      engine_addlink(e, &cj->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
+      engine_addlink(e, &cj->hydro.feedback_loop, t_feedback_loop);
 
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
@@ -3108,7 +3108,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                               ci->hydro.super->rt.rt_transport_out);
         }
 
-        scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
         scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
 
       } else /*(ci->nodeID != nodeID) */ {
@@ -3277,7 +3277,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
 
-          scheduler_addunlock(sched, cj->let_interact, t_feedback_loop);
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop);
           scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
         }
 
@@ -3574,10 +3574,10 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                                  flags, 0, ci, NULL);
 
       /* link the task to the cells */
-      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
 
       /* create the task dependencies */
-      scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
       scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
     }
 
@@ -3819,8 +3819,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       /* add task for feedback loop */
       t_feedback_loop = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop,
                       flags, 0, ci, cj);
-      engine_addlink(e, &ci->feedback_loop, t_feedback_loop);
-      engine_addlink(e, &cj->feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
+      engine_addlink(e, &cj->hydro.feedback_loop, t_feedback_loop);
 
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
@@ -3960,7 +3960,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                               ci->hydro.super->rt.rt_transport_out);
         }
          
-        scheduler_addunlock(sched, ci->let_interact, t_feedback_loop);
+        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
         scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
 
       } else /* ci->nodeID != nodeID */ {
@@ -4128,7 +4128,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
 
-          scheduler_addunlock(sched, cj->let_interact, t_feedback_loop);
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop);
           scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
 
         }
