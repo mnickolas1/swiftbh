@@ -20,6 +20,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+ /* JETS */
 
 /* Config parameters. */
 #include <config.h>
@@ -579,6 +580,8 @@ void cell_clean_links(struct cell *c, void *data) {
   c->hydro.gradient = NULL;
   c->hydro.force = NULL;
   c->hydro.limiter = NULL;
+  /* clean feedback loop */
+  c->hydro.feedback_loop = NULL;
   c->rt.rt_gradient = NULL;
   c->rt.rt_transport = NULL;
   c->grav.grav = NULL;
