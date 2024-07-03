@@ -3031,6 +3031,7 @@ case "$with_rt" in
    ;;
 esac
 
+#include jets in configure
 AC_ARG_WITH([JETS],
    [AS_HELP_STRING([--with-JETS=<model>],
       [JETS model to use @<:@none, 1, default: none@:>@]
