@@ -499,6 +499,7 @@ nobase_noinst_HEADERS += neutrino.h neutrino_properties.h neutrino_io.h
 nobase_noinst_HEADERS += neutrino/Default/neutrino.h neutrino/Default/relativity.h neutrino/Default/fermi_dirac.h
 nobase_noinst_HEADERS += neutrino/Default/neutrino_properties.h neutrino/Default/neutrino_io.h
 nobase_noinst_HEADERS += neutrino/Default/neutrino_response.h
+#include header jets files
 nobase_noinst_HEADERS += JETS/Default/launch_jets.h
 nobase_noinst_HEADERS += JETS/1/launch_jets.h
 nobase_noinst_HEADERS += launch_jets.h
