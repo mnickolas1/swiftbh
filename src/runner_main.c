@@ -127,7 +127,7 @@
 #include "runner_doiact_undef.h"
 
 /* include jet file */
-#include "launch_jets.c"
+#include "launch_jets.h"
 
 /**
  * @brief The #runner main thread routine.
