@@ -3031,7 +3031,7 @@ esac
 
 AC_ARG_WITH([JETS],
    [AS_HELP_STRING([--with-JETS=<model>],
-      [JETS model to use @<:@none, 1: none@:>@]
+      [JETS model to use @<:@none, 1, default: none@:>@]
    )],
    [with_JETS="$withval"],
    [with_JETS="none"]
@@ -3235,6 +3235,8 @@ AC_MSG_RESULT([
    Ghost statistics            : $ghost_stats
 
    Continuous Sim. Data Stream : $with_csds
+
+   Jets model                  : $with_JETS
 
  ------------------------]
 )
