@@ -1,7 +1,0 @@
-libswiftsim_la-rt_parameters.lo: rt_parameters.c \
- /usr/include/stdc-predef.h rt_parameters.h ../config.h \
- rt/none/rt_parameters.h
-/usr/include/stdc-predef.h:
-rt_parameters.h:
-../config.h:
-rt/none/rt_parameters.h:

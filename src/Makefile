@@ -1556,7 +1556,6 @@ nobase_noinst_HEADERS = align.h approx_math.h atomic.h barrier.h \
 	neutrino/Default/neutrino_properties.h \
 	neutrino/Default/neutrino_io.h \
 	neutrino/Default/neutrino_response.h \
-	JETS/Default/launch_jets.c JETS/1/launch_jets.c
 
 # Sources and special flags for the gravity library
 libgrav_la_SOURCES = runner_doiact_grav.c
