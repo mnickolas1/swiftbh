@@ -4,11 +4,11 @@
 
 #include "runner_doiact_feedback_loop.h"
 
-void DOSELF1_BRANCH_NEW(struct runner *r, struct cell *c, int timer) {
+void DOSELF1_NEW(struct runner *r, struct cell *c, int timer) {
 
 }
 
-void DOPAIR1_BRANCH_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
+void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
 
 }
 
