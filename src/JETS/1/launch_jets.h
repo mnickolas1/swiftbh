@@ -85,7 +85,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
 /* function to let virtual particles interact */
 void runner_do_let_interact(struct runner *r, struct cell *c){
 
-  //const struct engine *e = r->e;
+  const struct engine *e = r->e;
   struct part *restrict parts = c->hydro.parts;
   const int count = c->hydro.count;
 
@@ -109,8 +109,8 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
         if(p->flag && radius>10)
           {
             printf("\nDestroying Particles -> Count:%d\n", abs(p->flag));
-            p->flag = 0;
-            p->gpart->flag = 0;
+            p->flag = 1e6;
+            p->gpart->flag = 1e6;
           }
       }
   }      
