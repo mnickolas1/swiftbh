@@ -147,9 +147,55 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
     DOSELF1_NEW(r, ci);
   }
-
 }
 
 void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
+  
+  struct space *s = r->e->s;
+  const struct engine *e = r->e;
 
+  /* Should we even bother? */
+  if (!CELL_IS_ACTIVE(ci, e) && !CELL_IS_ACTIVE(cj, e)) return;
+  if (ci->hydro.count == 0 || cj->hydro.count == 0) return;
+
+  /* Get the type of pair and flip ci/cj if needed. */
+  double shift[3];
+  const int sid = space_getsid(s, &ci, &cj, shift);
+
+  /* Recurse? */
+  if (cell_can_recurse_in_pair_hydro_task(ci) &&
+      cell_can_recurse_in_pair_hydro_task(cj)) {
+    struct cell_split_pair *csp = &cell_split_pairs[sid];
+    for (int k = 0; k < csp->count; k++) {
+      const int pid = csp->pairs[k].pid;
+      const int pjd = csp->pairs[k].pjd;
+      if (ci->progeny[pid] != NULL && cj->progeny[pjd] != NULL)
+        DOSUB_PAIR1_NEW(r, ci->progeny[pid], cj->progeny[pjd], 0);
+    }
+  }
+
+  /* Otherwise, compute the pair directly. */
+  else if (CELL_IS_ACTIVE(ci, e) || CELL_IS_ACTIVE(cj, e)) {
+
+    /* Make sure both cells are drifted to the current timestep. */
+    if (!CELL_ARE_PART_DRIFTED(ci, e) || !CELL_ARE_PART_DRIFTED(cj, e))
+      error("Interacting undrifted cells.");
+
+    /* Do any of the cells need to be sorted first? */
+    if (!(ci->hydro.sorted & (1 << sid)) ||
+        ci->hydro.dx_max_sort_old > ci->dmin * space_maxreldx)
+      error(
+          "Interacting unsorted cell. ci->hydro.dx_max_sort_old=%e ci->dmin=%e "
+          "ci->sorted=%d sid=%d",
+          ci->hydro.dx_max_sort_old, ci->dmin, ci->hydro.sorted, sid);
+    if (!(cj->hydro.sorted & (1 << sid)) ||
+        cj->hydro.dx_max_sort_old > cj->dmin * space_maxreldx)
+      error(
+          "Interacting unsorted cell. cj->hydro.dx_max_sort_old=%e cj->dmin=%e "
+          "cj->sorted=%d sid=%d",
+          cj->hydro.dx_max_sort_old, cj->dmin, cj->hydro.sorted, sid);
+
+    /* Compute the interactions. */
+    DOPAIR1_NEW(r, ci, cj);
+  }
 }
