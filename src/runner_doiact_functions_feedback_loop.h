@@ -4,12 +4,13 @@
 
 #include "runner_doiact_feedback_loop.h"
 
-void DOSELF1_NEW(struct runner *r, struct cell *c, int timer) {
+void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
 }
 
 void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
-const struct engine *restrict e = r->e;
+  
+  const struct engine *restrict e = r->e;
 
   /* Get some useful values. */
   const int count_i = ci->hydro.count;
@@ -120,7 +121,32 @@ const struct engine *restrict e = r->e;
   }       /* Cell cj is active */
 }
 
-void DOSUB_SELF1_NEW(struct runner *r, struct cell *c, int timer) {
+void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
+   
+  /* Should we even bother? */
+  if (ci->hydro.count == 0 || !CELL_IS_ACTIVE(ci, r->e)) return;
+
+  /* Recurse? */
+  if (cell_can_recurse_in_self_hydro_task(ci)) {
+
+    /* Loop over all progeny. */
+    for (int k = 0; k < 8; k++)
+      if (ci->progeny[k] != NULL) {
+        DOSUB_SELF1_NEW(r, ci->progeny[k], 0);
+        for (int j = k + 1; j < 8; j++)
+          if (ci->progeny[j] != NULL)
+            DOSUB_PAIR1_NEW(r, ci->progeny[k], ci->progeny[j], 0);
+      }
+  }
+
+  /* Otherwise, compute self-interaction. */
+  else {
+
+    /* Drift the cell to the current timestep if needed. */
+    if (!CELL_ARE_PART_DRIFTED(ci, r->e)) error("Interacting undrifted cell.");
+
+    DOSELF1_NEW(r, ci);
+  }
 
 }
 

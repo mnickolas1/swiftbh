@@ -19,7 +19,7 @@
 #define _FEEDBACK_LOOP(f) PASTE(runner_iact, f)
 #define FEEDBACK_LOOP _FEEDBACK_LOOP(FUNCTION)
 
-void DOSELF1_NEW(struct runner *r, struct cell *c, int timer);
+void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer);
 void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj,
                        int timer);
 
