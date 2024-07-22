@@ -3,6 +3,22 @@
 #include <math.h>
 
 #define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
+
+// Robert Jenkins' 96 bit Mix Function
+unsigned long mix(unsigned long a, unsigned long b, unsigned long c)
+{
+    a=a-b;  a=a-c;  a=a^(c >> 13);
+    b=b-c;  b=b-a;  b=b^(a << 8);
+    c=c-a;  c=c-b;  c=c^(b >> 13);
+    a=a-b;  a=a-c;  a=a^(c >> 12);
+    b=b-c;  b=b-a;  b=b^(a << 16);
+    c=c-a;  c=c-b;  c=c^(b >> 5);
+    a=a-b;  a=a-c;  a=a^(c >> 3);
+    b=b-c;  b=b-a;  b=b^(a << 10);
+    c=c-a;  c=c-b;  c=c^(b >> 15);
+    return c;
+}
+
 /* function to kick virtual particles */
 void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   
@@ -36,8 +52,9 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
           if (p->flag == e->count || p->flag == -e->count)
             {  
               if(p->flag == e->count) printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
-              
-              srand(time(NULL));
+
+              unsigned long seed = mix(clock(), time(NULL), getpid());
+              srand(seed);
 
               double phi, theta;
 
