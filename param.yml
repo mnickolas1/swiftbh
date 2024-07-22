@@ -9,9 +9,9 @@ InternalUnitSystem:
 # Parameters governing the time integration
 TimeIntegration:
   time_begin: 0.     # The starting time of the simulation (in internal units).
-  time_end:   0.1    # The end time of the simulation (in internal units).
+  time_end:   0.05   # The end time of the simulation (in internal units).
   dt_min:     1e-12  # The minimal time-step size of the simulation (in internal units).
-  dt_max:     1e-4   # The maximal time-step size of the simulation (in internal units).
+  dt_max:     1e-6   # The maximal time-step size of the simulation (in internal units).
 
 # Parameters governing the snapshots
 Snapshots:
@@ -53,5 +53,5 @@ Restarts:
 ConstantPotential:
   g_cgs:                [0,0,0]
 JETS:  
-  count:                1000000000                   
-  mjet:                 100
+  count:                50000                   
+  mjet:                 1
