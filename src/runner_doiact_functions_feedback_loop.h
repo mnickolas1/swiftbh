@@ -148,7 +148,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
 void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
    
   /* Should we even bother? */
-  if (ci->hydro.count == 0 || !CELL_IS_ACTIVE(ci, r->e)) return;
+  if (ci->hydro.count == 0) return;
 
   /* Recurse? */
   if (cell_can_recurse_in_self_hydro_task(ci)) {
@@ -179,7 +179,6 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int tim
   const struct engine *e = r->e;
 
   /* Should we even bother? */
-  if (!CELL_IS_ACTIVE(ci, e) && !CELL_IS_ACTIVE(cj, e)) return;
   if (ci->hydro.count == 0 || cj->hydro.count == 0) return;
 
   /* Get the type of pair and flip ci/cj if needed. */
@@ -199,7 +198,7 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int tim
   }
 
   /* Otherwise, compute the pair directly. */
-  else if (CELL_IS_ACTIVE(ci, e) || CELL_IS_ACTIVE(cj, e)) {
+  else {
 
     /* Make sure both cells are drifted to the current timestep. */
     if (!CELL_ARE_PART_DRIFTED(ci, e) || !CELL_ARE_PART_DRIFTED(cj, e))
