@@ -50,8 +50,6 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
       } /* loop over all other particles. */
     } /* get jet particles */
   } /* loop over all particles. */
-  
-  free(indt);
 }
 
 void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
