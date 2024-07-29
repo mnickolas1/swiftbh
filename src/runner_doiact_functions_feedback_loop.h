@@ -10,44 +10,28 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
   struct part *restrict parts = ci->hydro.parts;
   const int count = ci->hydro.count;
 
-  /* Set up indt. */
-  int *indt = NULL;
-  int countdt = 0, firstdt = 0;
-  if (posix_memalign((void **)&indt, VEC_SIZE * sizeof(int),
-                     count * sizeof(int)) != 0)
-    error("Failed to allocate indt.");
-  for (int k = 0; k < count; k++)
-    if (PART_IS_ACTIVE(&parts[k], e)) {
-      indt[countdt] = k;
-      countdt += 1;
-    }
-
   /* Loop over the particles in the cell. */
   for (int pid = 0; pid < count; pid++) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts[pid];
-    /* skip jet particles */
-    if(pi->flag) continue;
+      
+    /* get jet particles */
+    if(pi->flag == 1e6) {
 
-    /* Skip inhibited particles. */
-    if (part_is_inhibited(pi, e)) continue;
-
-    /* Get the particle position and radius. */
-    double pix[3];
-    for (int k = 0; k < 3; k++) pix[k] = pi->x[k];
-    const float hi = pi->h;
-    const float hig2 = hi * hi * kernel_gamma2;
-
-    /* Is the ith particle inactive? */
-    if (!PART_IS_ACTIVE(pi, e)) {
+      /* Get the particle position and radius. */
+      double pix[3];
+      for (int k = 0; k < 3; k++) pix[k] = pi->x[k];
+      const float hi = pi->h;
+      const float hig2 = hi * hi * kernel_gamma2;
 
       /* Loop over the other particles .*/
-      for (int pjd = firstdt; pjd < countdt; pjd++) {
+      for (int pjd = 0; pjd < count; pjd++) {
 
         /* Get a pointer to the jth particle. */
-        struct part *restrict pj = &parts[indt[pjd]];
+        struct part *restrict pj = &parts[[pjd]];
         const float hj = pj->h;
+        
         /* skip jet particles */
         if(pj->flag) continue;
 
@@ -60,68 +44,13 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
         }
 
         /* Hit or miss? */
-        if (r2 < hj * hj * kernel_gamma2) {
-
-          IACT_NONSYM(r2, dx, hj, hi, pj, pi, a, H);
+        if (r2 < hig2) {
+          FEEDBACK_LOOP(r2, dx, hi, hj, pi, pj);
         }
       } /* loop over all other particles. */
-    }
-
-    /* Otherwise, interact with all candidates. */
-    else {
-
-      /* We caught a live one! */
-      firstdt += 1;
-
-      /* Loop over the other particles .*/
-      for (int pjd = pid + 1; pjd < count; pjd++) {
-
-        /* Get a pointer to the jth particle. */
-        struct part *restrict pj = &parts[pjd];
-        /* skip jet particles */
-        if(pj->flag) continue;
-
-        /* Skip inhibited particles. */
-        if (part_is_inhibited(pj, e)) continue;
-
-        const float hj = pj->h;
-
-        /* Compute the pairwise distance. */
-        float r2 = 0.0f;
-        float dx[3];
-        for (int k = 0; k < 3; k++) {
-          dx[k] = pix[k] - pj->x[k];
-          r2 += dx[k] * dx[k];
-        }
-        const int doj =
-            (PART_IS_ACTIVE(pj, e)) && (r2 < hj * hj * kernel_gamma2);
-
-        const int doi = (r2 < hig2);
-
-        /* Hit or miss? */
-        if (doi || doj) {
-
-          /* Which parts need to be updated? */
-          if (doi && doj) {
-
-            IACT(r2, dx, hi, hj, pi, pj, a, H);
-         
-          } else if (doi) {
-          
-            IACT_NONSYM(r2, dx, hi, hj, pi, pj, a, H);
-         
-          } else if (doj) {
-
-            dx[0] = -dx[0];
-            dx[1] = -dx[1];
-            dx[2] = -dx[2];
-            IACT_NONSYM(r2, dx, hj, hi, pj, pi, a, H);
-          }
-        }
-      } /* loop over all other particles. */
-    }
+    } /* get jet particles */
   } /* loop over all particles. */
-
+  
   free(indt);
 }
 
