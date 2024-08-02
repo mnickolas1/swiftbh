@@ -204,9 +204,26 @@ __attribute__((always_inline)) INLINE static integertime_t get_part_timestep(
   /* Limit timestep within the allowed range */
   new_dt = min(new_dt, e->dt_max);
 
+  /* jet timestep limiter */
   if (new_dt < e->dt_min)
     error("part (id=%lld) wants a time-step (%e) below dt_min (%e)", p->id,
           new_dt, e->dt_min);
+
+  double dtjet = e->dt_max;
+  
+  double dx = p->x[0] - 150;
+  double dy = p->x[1] - 150;
+  double dz = p->x[2] - 300;
+
+  double r = sqrt(dx*dx + dy*dy + dz*dz);
+
+  if(r < 20)
+    dtjet = 1e-5;
+  else if(r < 40)
+    dtjet = 1e-4;
+
+  if(new_dt > dtjet) 
+    new_dt = dtjet;
 
   /* Convert to integer time */
   integertime_t new_dti = make_integer_timestep(
