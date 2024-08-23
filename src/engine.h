@@ -685,6 +685,8 @@ int feedback_count;
 int feedback_flag;
 double mjet;
 int count;
+
+double xyz[3];
 };
 
 /* Function prototypes, engine.c. */

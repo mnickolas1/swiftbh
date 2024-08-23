@@ -1,25 +1,6 @@
 /* JETS */
 
 #include <math.h>
-#include <time.h>
-#include <unistd.h>
-
-#define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
-
-// Robert Jenkins' 96 bit Mix Function
-unsigned long mix(unsigned long a, unsigned long b, unsigned long c)
-{
-    a=a-b;  a=a-c;  a=a^(c >> 13);
-    b=b-c;  b=b-a;  b=b^(a << 8);
-    c=c-a;  c=c-b;  c=c^(b >> 13);
-    a=a-b;  a=a-c;  a=a^(c >> 12);
-    b=b-c;  b=b-a;  b=b^(a << 16);
-    c=c-a;  c=c-b;  c=c^(b >> 5);
-    a=a-b;  a=a-c;  a=a^(c >> 3);
-    b=b-c;  b=b-a;  b=b^(a << 10);
-    c=c-a;  c=c-b;  c=c^(b >> 15);
-    return c;
-}
 
 /* function to kick virtual particles */
 void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
@@ -54,23 +35,11 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
           if (p->flag == e->count || p->flag == -e->count)
             {  
               if(p->flag == e->count) printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
-
-              unsigned long seed = mix(clock(), time(NULL), getpid());
-              srand(seed);
-
-              double phi, theta;
-
-              // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-              phi = DEG_TO_RAD(rand() % 360);
-              if(rand() % 2 == 0)
-                theta = DEG_TO_RAD(rand() % 21 - 10);
-              else
-                theta = DEG_TO_RAD(rand() % 21 + 170);
-              // Calculate x, y, and z components
-              double x = cos(phi) * sin(theta);
-              double y = sin(phi) * sin(theta);
-              double z = cos(theta);
-
+               
+              double x = e->xyz[0];
+              double y = e->xyz[1];
+              double z = e->xyz[2];
+              
               if (p->flag == e->count)
                 {
                   xp->v_full[0] +=  Vj * x;
