@@ -132,6 +132,20 @@ struct part {
 
   /*! Feedback flag */
   int flag;
+  
+  /* Store feedback loop information in a separate struct. */
+  struct {
+  
+  int ncount;
+  
+  double nmass;
+  
+  //int F;
+  //double FMass;
+  //double Fkin;
+  //double FMomentum[3];   
+
+  } feedback_loop;
 
   /* Store viscosity information in a separate struct. */
   struct {
