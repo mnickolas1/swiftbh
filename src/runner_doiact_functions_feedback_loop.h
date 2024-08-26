@@ -179,7 +179,6 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
 void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   
   struct space *s = r->e->s;
-  const struct engine *e = r->e;
 
   /* Should we even bother? */
   if (ci->hydro.count == 0 || cj->hydro.count == 0) return;
