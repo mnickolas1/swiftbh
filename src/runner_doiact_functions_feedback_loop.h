@@ -8,6 +8,7 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
   const struct engine *e = r->e;
   struct part *restrict parts = ci->hydro.parts;
+  struct xpart *restrict xparts = ci->hydro.xparts;
   const int count = ci->hydro.count;
 
   /* Loop over the particles in the cell. */
@@ -15,6 +16,7 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts[pid];
+    struct xpart *restrict xpi = &xparts[pid];
       
     /* get jet particles */
     if(pi->flag == 1e6) {
@@ -29,7 +31,8 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
       for (int pjd = 0; pjd < count; pjd++) {
 
         /* Get a pointer to the jth particle. */
-        struct part *restrict pj = &parts[[pjd]];
+        struct part *restrict pj = &parts[pjd];
+        struct xpart *restrict xpj = &xparts[pjd];
         const float hj = pj->h;
         
         /* skip jet particles */
@@ -45,7 +48,7 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
         /* Hit or miss? */
         if (r2 < hig2) {
-          FEEDBACK_LOOP(r2, dx, hi, hj, pi, pj);
+          FEEDBACK_LOOP(pi, pj, xpi, xpj);
         }
       } /* loop over all other particles. */
     }   /* get jet particles */
@@ -60,13 +63,16 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
   const int count_i = ci->hydro.count;
   const int count_j = cj->hydro.count;
   struct part *restrict parts_i = ci->hydro.parts;
+  struct xpart *restrict xparts_i = ci->hydro.xparts;
   struct part *restrict parts_j = cj->hydro.parts;
+  struct xpart *restrict xparts_j = cj->hydro.xparts;
 
   /* Loop over the parts in ci. */
   for (int pid = 0; pid < count_i; pid++) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts_i[pid];
+    struct part *restrict xpi = &xparts_i[pid];
     const float hi = pi->h;
   
     /* get jet particles */
@@ -82,7 +88,8 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
       for (int pjd = 0; pjd < count_j; pjd++) {
 
         /* Recover pj */
-        struct part *pj = &parts_j[pjd];
+        struct part *restrict pj = &parts_j[pjd];
+        struct part *restrict xpj = &xparts_j[pjd];
 
         /* skip jet particles */
         if(pj->flag) continue;
@@ -97,7 +104,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hig2) {
-          FEEDBACK_LOOP(r2, dx, hi, hj, pi, pj);
+          FEEDBACK_LOOP(pi, pj, xpi, xpj);
         }
       } /* loop over the parts in cj. */
     }   /* get jet particles */
@@ -108,6 +115,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
 
     /* Get a pointer to the jth particle. */
     struct part *restrict pj = &parts_j[pjd];
+    struct part *restrict xpj = &xparts_j[pjd];
     const float hj = pj->h;
           
     /* get jet particles */
@@ -123,7 +131,8 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
       for (int pid = 0; pid < count_i; pid++) {
 
         /* Recover pi */
-        struct part *pi = &parts_i[pid];
+        struct part *restrict pi = &parts_i[pid];
+        struct part *restrict xpi = &xparts_i[pid];
 
         /* skip jet particles */
         if(pi->flag) continue;
@@ -138,7 +147,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hjg2) {
-            FEEDBACK_LOOP(r2, dx, hj, hi, pj, pi);
+            FEEDBACK_LOOP(pj, pi, xpj, xpi);
         }
       } /* loop over the parts in ci. */
     }   /* get jet particles */
