@@ -16,7 +16,7 @@
 #define _DOSUB_SELF1_NEW(f) PASTE(runner_dosub_self, f)
 #define DOSUB_SELF1_NEW _DOSUB_SELF1_NEW(FUNCTION)
 
-#define _FEEDBACK_LOOP(f) PASTE(runner_iact, f)
+#define _FEEDBACK_LOOP(f) PASTE(runner_iact_feedback_loop, f)
 #define FEEDBACK_LOOP _FEEDBACK_LOOP(FUNCTION)
 
 void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer);
