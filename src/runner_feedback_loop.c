@@ -30,4 +30,13 @@ void runner_iact_feedback_loop_feedback(const float r2, const float dx, const fl
   xpj->v_full[0] += kick_vector[0] * pj;
   xpj->v_full[1] += kick_vector[1] * pj;
   xpj->v_full[2] += kick_vector[2] * pj;
+
+  /* Impose maximal viscosity */
+  hydro_diffusive_feedback_reset(pj);
+
+  /* Update the signal velocity */
+  hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, sqrtf(2. * delta_u_jet));
+
+  /* Synchronize particle on the time-line */
+  timestep_sync_part(pj);
 }
