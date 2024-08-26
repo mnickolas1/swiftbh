@@ -128,12 +128,15 @@
 
 /* include jet file */
 #include "launch_jets.h"
+
 /* import the feedback loop functions */
-#define FUNCTION feedback_loop
-#define FUNCTION_TASK_LOOP TASK_LOOP_FEEDBACK_LOOP
+#define FUNCTION density
 #include "runner_doiact_feedback_loop.h"
-#undef FUNCTION
-#undef FUNCTION_TASK_LOOP
+#include "runner_doiact_undef.h"
+
+#define FUNCTION feedback
+#include "runner_doiact_feedback_loop.h"
+#include "runner_doiact_undef.h"
 
 
 /**
