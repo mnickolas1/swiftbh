@@ -4,7 +4,7 @@
 
 #include "runner_doiact_feedback_loop.h"
 
-void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
+void DOSELF1_NEW(struct runner *r, struct cell *ci) {
 
   const struct engine *e = r->e;
   struct part *restrict parts = ci->hydro.parts;
@@ -48,14 +48,14 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer) {
 
         /* Hit or miss? */
         if (r2 < hig2) {
-          FEEDBACK_LOOP(pi, pj, xpi, xpj);
+          FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
         }
       } /* loop over all other particles. */
     }   /* get jet particles */
   }     /* loop over all particles. */
 }
 
-void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
+void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   
   const struct engine *restrict e = r->e;
 
@@ -104,7 +104,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hig2) {
-          FEEDBACK_LOOP(pi, pj, xpi, xpj);
+          FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
         }
       } /* loop over the parts in cj. */
     }   /* get jet particles */
@@ -154,7 +154,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) 
   }     /* loop over the parts in cj. */
 }
 
-void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
+void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
    
   /* Should we even bother? */
   if (ci->hydro.count == 0) return;
@@ -165,10 +165,10 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
     /* Loop over all progeny. */
     for (int k = 0; k < 8; k++)
       if (ci->progeny[k] != NULL) {
-        DOSUB_SELF1_NEW(r, ci->progeny[k], 0);
+        DOSUB_SELF1_NEW(r, ci->progeny[k]);
         for (int j = k + 1; j < 8; j++)
           if (ci->progeny[j] != NULL)
-            DOSUB_PAIR1_NEW(r, ci->progeny[k], ci->progeny[j], 0);
+            DOSUB_PAIR1_NEW(r, ci->progeny[k], ci->progeny[j]);
       }
   }
 
@@ -182,7 +182,7 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer) {
   }
 }
 
-void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int timer) {
+void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   
   struct space *s = r->e->s;
   const struct engine *e = r->e;
@@ -202,7 +202,7 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int tim
       const int pid = csp->pairs[k].pid;
       const int pjd = csp->pairs[k].pjd;
       if (ci->progeny[pid] != NULL && cj->progeny[pjd] != NULL)
-        DOSUB_PAIR1_NEW(r, ci->progeny[pid], cj->progeny[pjd], 0);
+        DOSUB_PAIR1_NEW(r, ci->progeny[pid], cj->progeny[pjd]);
     }
   }
 

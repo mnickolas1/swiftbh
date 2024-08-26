@@ -1,7 +1,10 @@
 /* JETS */
 
+#include <math.h>
+#include "hydro.h"
+
 /* function driving the feedback loop density */
-void runner_iact_feedback_loop_density(const float r2, const float dx, const float hi, const float hj, const struct part pi, const struct part pj){
+void runner_iact_feedback_loop_density(struct runner *r, const struct part pi, const struct part pj, const struct xpart xpi, const struct xpart xpj){
 
   pi->feedback_loop.ncount ++;
   pi->feedback_loop.nmass += pj->mass;
@@ -9,7 +12,10 @@ void runner_iact_feedback_loop_density(const float r2, const float dx, const flo
 }
 
 /* function driving the feedback loop feedback */
-void runner_iact_feedback_loop_feedback(const float r2, const float dx, const float hi, const float hj, const struct part pi, const struct part pj){
+void runner_iact_feedback_loop_feedback(struct runner *r, const struct part pi, const struct part pj, const struct xpart xpi, const struct xpart xpj){
+  
+  const struct engine *e = r->e;
+  const struct unit_system *us = e->internal_units;
 
   double p0, pj, dE, K0, kick_vector[3];
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs; 
@@ -25,7 +31,7 @@ void runner_iact_feedback_loop_feedback(const float r2, const float dx, const fl
   p0 = sqrt(pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2));
   K0 = p0*p0 / (2*pj->mass);
      
-  pj = sqrt(2 * P[i].Mass * (K0 + Fkin)) - p0;
+  pj = sqrt(2 * pj->mass * (K0 + dE)) - p0;
 
   xpj->v_full[0] += kick_vector[0] * pj;
   xpj->v_full[1] += kick_vector[1] * pj;

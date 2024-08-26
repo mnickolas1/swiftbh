@@ -19,10 +19,8 @@
 #define _FEEDBACK_LOOP(f) PASTE(runner_iact_feedback_loop, f)
 #define FEEDBACK_LOOP _FEEDBACK_LOOP(FUNCTION)
 
-void DOSELF1_NEW(struct runner *r, struct cell *ci, int timer);
-void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj,
-                       int timer);
+void DOSELF1_NEW(struct runner *r, struct cell *ci);
+void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj);
 
-void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int timer);
-void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj,
-                       int timer);
+void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci);
+void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj);
