@@ -1,7 +1,6 @@
 /* JETS */
 
 #include <math.h>
-#include "hydro.h"
 
 /* function driving the feedback loop density */
 void runner_iact_feedback_loop_density(struct runner *r, struct part *pi, struct part *pj, struct xpart *xpi, struct xpart *xpj){

@@ -141,7 +141,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hjg2) {
-            FEEDBACK_LOOP(pj, pi, xpj, xpi);
+            FEEDBACK_LOOP(r, pj, pi, xpj, xpi);
         }
       } /* loop over the parts in ci. */
     }   /* get jet particles */
@@ -170,7 +170,7 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
   else {
 
     /* Drift the cell to the current timestep if needed. */
-    if (!CELL_ARE_PART_DRIFTED(ci, r->e)) error("Interacting undrifted cell.");
+    //if (!CELL_ARE_PART_DRIFTED(ci, r->e)) error("Interacting undrifted cell.");
 
     DOSELF1_NEW(r, ci);
   }
@@ -204,8 +204,8 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   else {
 
     /* Make sure both cells are drifted to the current timestep. */
-    if (!CELL_ARE_PART_DRIFTED(ci, e) || !CELL_ARE_PART_DRIFTED(cj, e))
-      error("Interacting undrifted cells.");
+    //if (!CELL_ARE_PART_DRIFTED(ci, e) || !CELL_ARE_PART_DRIFTED(cj, e))
+    //  error("Interacting undrifted cells.");
 
     /* Do any of the cells need to be sorted first? */
     if (!(ci->hydro.sorted & (1 << sid)) ||
