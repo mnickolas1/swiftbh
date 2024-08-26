@@ -44,5 +44,5 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   //hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, sqrtf(2. * delta_u_jet));
 
   /* Synchronize particle on the time-line */
-  timestep_sync_part(pj);
+  //timestep_sync_part(pj);
 }

@@ -6,7 +6,6 @@
 
 void DOSELF1_NEW(struct runner *r, struct cell *ci) {
 
-  const struct engine *e = r->e;
   struct part *restrict parts = ci->hydro.parts;
   struct xpart *restrict xparts = ci->hydro.xparts;
   const int count = ci->hydro.count;
@@ -33,7 +32,6 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
         /* Get a pointer to the jth particle. */
         struct part *restrict pj = &parts[pjd];
         struct xpart *restrict xpj = &xparts[pjd];
-        const float hj = pj->h;
         
         /* skip jet particles */
         if(pj->flag) continue;
@@ -57,8 +55,6 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
 
 void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   
-  const struct engine *restrict e = r->e;
-
   /* Get some useful values. */
   const int count_i = ci->hydro.count;
   const int count_j = cj->hydro.count;
@@ -72,7 +68,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
 
     /* Get a pointer to the ith particle. */
     struct part *restrict pi = &parts_i[pid];
-    struct part *restrict xpi = &xparts_i[pid];
+    struct xpart *restrict xpi = &xparts_i[pid];
     const float hi = pi->h;
   
     /* get jet particles */
@@ -89,12 +85,11 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
 
         /* Recover pj */
         struct part *restrict pj = &parts_j[pjd];
-        struct part *restrict xpj = &xparts_j[pjd];
+        struct xpart *restrict xpj = &xparts_j[pjd];
 
         /* skip jet particles */
         if(pj->flag) continue;
 
-        const float hj = pj->h;
         const float pjx = pj->x[0];
         const float pjy = pj->x[1];
         const float pjz = pj->x[2];
@@ -115,7 +110,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
 
     /* Get a pointer to the jth particle. */
     struct part *restrict pj = &parts_j[pjd];
-    struct part *restrict xpj = &xparts_j[pjd];
+    struct xpart *restrict xpj = &xparts_j[pjd];
     const float hj = pj->h;
           
     /* get jet particles */
@@ -132,12 +127,11 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
 
         /* Recover pi */
         struct part *restrict pi = &parts_i[pid];
-        struct part *restrict xpi = &xparts_i[pid];
+        struct xpart *restrict xpi = &xparts_i[pid];
 
         /* skip jet particles */
         if(pi->flag) continue;
 
-        const float hi = pi->h;
         const float pix = pi->x[0];
         const float piy = pi->x[1];
         const float piz = pi->x[2];

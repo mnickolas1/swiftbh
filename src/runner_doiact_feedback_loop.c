@@ -1,7 +1,9 @@
 /* JETS */
 
 #include <config.h>
-#include <runner_feedback_loop.c>
+#include "runner.h"
+#include "engine.h"
+#include "runner_feedback_loop.c"
 
 /* import the feedback loop functions */
 #define FUNCTION density
