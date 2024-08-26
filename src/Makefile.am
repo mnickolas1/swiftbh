@@ -201,8 +201,7 @@ AM_SOURCES += $(PS2020_COOLING_SOURCES)
 AM_SOURCES += $(SPHM1RT_RT_SOURCES)
 AM_SOURCES += $(GEAR_RT_SOURCES)
 #include feedback loop files
-AM_SOURCES += runner_doiact_feedback_loop.c
-AM_SOURCES += runner_feedback_loop.c
+AM_SOURCES += runner_doiact_feedback_loop.c runner_feedback_loop.c
 
 # Include files for distribution, not installation.
 nobase_noinst_HEADERS = align.h approx_math.h atomic.h barrier.h cycle.h error.h inline.h kernel_hydro.h kernel_gravity.h 
