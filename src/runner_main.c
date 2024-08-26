@@ -253,9 +253,9 @@ void *runner_main(void *data) {
           else if (t->subtype == task_subtype_sink_do_sink_swallow)
             runner_do_sinks_sink_swallow_self(r, ci, 1);
           else if (t->subtype == task_subtype_feedback_loop_density)
-            runner_doself_feedback_loop_density(r, ci, 1);
+            runner_doself_feedback_loop_density(r, ci);
           else if (t->subtype == task_subtype_feedback_loop_feedback)
-            runner_doself_feedback_loop_feedback(r, ci, 1);
+            runner_doself_feedback_loop_feedback(r, ci);
           else
             error("Unknown/invalid task subtype (%s).",
                   subtaskID_names[t->subtype]);
@@ -305,9 +305,9 @@ void *runner_main(void *data) {
           else if (t->subtype == task_subtype_sink_do_sink_swallow)
             runner_do_sinks_sink_swallow_pair(r, ci, cj, 1);
           else if (t->subtype == task_subtype_feedback_loop_density)
-            runner_dopair_feedback_loop_density(r, ci, cj, 1);
+            runner_dopair_feedback_loop_density(r, ci, cj);
           else if (t->subtype == task_subtype_feedback_loop_feedback)
-            runner_dopair_feedback_loop_feedback(r, ci, cj, 1);
+            runner_dopair_feedback_loop_feedback(r, ci, cj);
           else
             error("Unknown/invalid task subtype (%s/%s).",
                   taskID_names[t->type], subtaskID_names[t->subtype]);
@@ -355,9 +355,9 @@ void *runner_main(void *data) {
           else if (t->subtype == task_subtype_sink_do_sink_swallow)
             runner_do_sinks_sink_swallow_self(r, ci, 1);
           else if (t->subtype == task_subtype_feedback_loop_density)
-            runner_dosub_self_feedback_loop_density(r, ci, 1);
+            runner_dosub_self_feedback_loop_density(r, ci);
           else if (t->subtype == task_subtype_feedback_loop_feedback)
-            runner_dosub_self_feedback_loop_feedback(r, ci, 1);
+            runner_dosub_self_feedback_loop_feedback(r, ci);
           else
             error("Unknown/invalid task subtype (%s/%s).",
                   taskID_names[t->type], subtaskID_names[t->subtype]);
@@ -405,9 +405,9 @@ void *runner_main(void *data) {
           else if (t->subtype == task_subtype_sink_do_sink_swallow)
             runner_do_sinks_sink_swallow_pair(r, ci, cj, 1);
           else if (t->subtype == task_subtype_feedback_loop_density)
-            runner_dosub_pair_feedback_loop_density(r, ci, cj, 1);
+            runner_dosub_pair_feedback_loop_density(r, ci, cj);
           else if (t->subtype == task_subtype_feedback_loop_feedback)
-            runner_dosub_pair_feedback_loop_feedback(r, ci, cj, 1);
+            runner_dosub_pair_feedback_loop_feedback(r, ci, cj);
           else
             error("Unknown/invalid task subtype (%s/%s).",
                   taskID_names[t->type], subtaskID_names[t->subtype]);
