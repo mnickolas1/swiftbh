@@ -146,7 +146,8 @@ enum {
   timer_do_rt_collect_times,
   timer_kick_virtual_parts,
   timer_let_interact,
-  timer_feedback_loop,
+  timer_feedback_loop_density,
+  timer_feedback_loop_feeedback,
   timer_count,
 };
 

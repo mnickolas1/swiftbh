@@ -112,7 +112,9 @@ struct cell_hydro {
     struct task *let_interact;
 
     /*! Task for neighbour feedback */
-    struct link *feedback_loop;
+    struct link *feedback_loop_density;
+
+    struct link *feedback_loop_feedback;
     
     /*! Last (integer) time the cell's part were drifted forward in time. */
     integertime_t ti_old_part;

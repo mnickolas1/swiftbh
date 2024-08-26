@@ -366,7 +366,9 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       }
       
       /* activate loop task */
-      else if (t_subtype == task_subtype_feedback_loop) {
+      else if (t_subtype == task_subtype_feedback_loop_density) {
+        scheduler_activate(s, t);
+      else if (t_subtype == task_subtype_feedback_loop_feedback) {
         scheduler_activate(s, t);
       }
 
@@ -1461,7 +1463,9 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       }
       
       /* activate loop task */
-      else if (t_subtype == task_subtype_feedback_loop) {
+      else if (t_subtype == task_subtype_feedback_loop_density) {
+        scheduler_activate(s, t);
+      else if (t_subtype == task_subtype_feedback_loop_feedback) {
         scheduler_activate(s, t);
       }
     }

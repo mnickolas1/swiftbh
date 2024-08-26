@@ -2443,7 +2443,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
   struct task *t_rt_transport = NULL;
   struct task *t_sink_do_sink_swallow = NULL;
   struct task *t_sink_do_gas_swallow = NULL;
-  struct task *t_feedback_loop = NULL;
+  struct task *t_feedback_loop_density = NULL;
+  struct task *t_feedback_loop_feedback = NULL;
 
   for (int ind = 0; ind < num_elements; ind++) {
 
@@ -2729,15 +2730,21 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       }
 
       /* add task for feedback loop */
-      t_feedback_loop = scheduler_addtask(sched, task_type_self, task_subtype_feedback_loop,
+      t_feedback_loop_density = scheduler_addtask(sched, task_type_self, task_subtype_feedback_loop_density,
+                                 flags, 0, ci, NULL);
+                             
+      t_feedback_loop_feedback = scheduler_addtask(sched, task_type_self, task_subtype_feedback_loop_feedback,
                                  flags, 0, ci, NULL);
 
       /* link the task to the cells */
-      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop_density, t_feedback_loop_density);
+      
+      engine_addlink(e, &ci->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
 
       /* create the task dependencies */
-      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
-      scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
+      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
+      scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+      scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
     }
 
     /* Otherwise, pair interaction? */
@@ -2965,10 +2972,14 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       }
       
       /* add task for feedback loop */
-      t_feedback_loop = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop,
+      t_feedback_loop_density = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop_density,
                       flags, 0, ci, cj);
-      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
-      engine_addlink(e, &cj->hydro.feedback_loop, t_feedback_loop);
+      t_feedback_loop_feedback = scheduler_addtask(sched, task_type_pair, task_subtype_feedback_loop_feedback,
+                      flags, 0, ci, cj);
+      engine_addlink(e, &ci->hydro.feedback_loop_density, t_feedback_loop_density);
+      engine_addlink(e, &cj->hydro.feedback_loop_density, t_feedback_loop_density);
+      engine_addlink(e, &ci->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
+      engine_addlink(e, &cj->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
 
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
@@ -3108,8 +3119,9 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                               ci->hydro.super->rt.rt_transport_out);
         }
 
-        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
-        scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
+        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
+        scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+        scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
 
       } else /*(ci->nodeID != nodeID) */ {
         if (with_feedback) {
@@ -3277,8 +3289,9 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
 
-          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop);
-          scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
+          scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
         }
 
       } else /*(cj->nodeID != nodeID) */ {
@@ -3570,15 +3583,19 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       }
 
       /* add task for feedback loop */
-      t_feedback_loop = scheduler_addtask(sched, task_type_sub_self, task_subtype_feedback_loop,
+      t_feedback_loop_density = scheduler_addtask(sched, task_type_sub_self, task_subtype_feedback_loop_density,
+                                 flags, 0, ci, NULL);
+      t_feedback_loop_feedback = scheduler_addtask(sched, task_type_sub_self, task_subtype_feedback_loop_feedback,
                                  flags, 0, ci, NULL);
 
       /* link the task to the cells */
-      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
+      engine_addlink(e, &ci->hydro.feedback_loop_density, t_feedback_loop_density);
+      engine_addlink(e, &ci->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
 
       /* create the task dependencies */
-      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
-      scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
+      scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
+      scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+      scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
     }
 
     /* Otherwise, sub-pair interaction? */
@@ -3817,10 +3834,14 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
       }
 
       /* add task for feedback loop */
-      t_feedback_loop = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop,
+      t_feedback_loop_density = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop_density,
                       flags, 0, ci, cj);
-      engine_addlink(e, &ci->hydro.feedback_loop, t_feedback_loop);
-      engine_addlink(e, &cj->hydro.feedback_loop, t_feedback_loop);
+      t_feedback_loop_feedback = scheduler_addtask(sched, task_type_sub_pair, task_subtype_feedback_loop_feedback,
+                      flags, 0, ci, cj);
+      engine_addlink(e, &ci->hydro.feedback_loop_density, t_feedback_loop_density);
+      engine_addlink(e, &cj->hydro.feedback_loop_density, t_feedback_loop_density);
+      engine_addlink(e, &ci->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
+      engine_addlink(e, &cj->hydro.feedback_loop_feedback, t_feedback_loop_feedback);
 
       if (ci->nodeID == nodeID) {
         scheduler_addunlock(sched, t_force, ci->hydro.super->hydro.end_force);
@@ -3960,8 +3981,10 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
                               ci->hydro.super->rt.rt_transport_out);
         }
          
-        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop);
-        scheduler_addunlock(sched, t_feedback_loop, ci->super->timestep);
+        scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
+        scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+        scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
+
 
       } else /* ci->nodeID != nodeID */ {
 
@@ -4128,8 +4151,9 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
 
-          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop);
-          scheduler_addunlock(sched, t_feedback_loop, cj->super->timestep);
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
+          scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
 
         }
       } else /* cj->nodeID != nodeID */ {

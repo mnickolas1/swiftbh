@@ -97,7 +97,8 @@ void space_rebuild_recycle_mapper(void *map_data, int num_elements,
     c->hydro.force = NULL;
     c->hydro.limiter = NULL;
     /* initialize feedback loop */
-    c->hydro.feedback_loop = NULL;
+    c->hydro.feedback_loop_density = NULL;
+     c->hydro.feedback_loop_feedback = NULL;
     c->grav.grav = NULL;
     c->grav.mm = NULL;
     c->hydro.dx_max_part = 0.0f;

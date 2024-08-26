@@ -2025,7 +2025,9 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
         else if (t->subtype == task_subtype_rt_transport)
           cost = 1.f * wscale * count_i * count_i;
         /* weight for feedback loop task */
-        else if (t->subtype == task_subtype_feedback_loop)
+        else if (t->subtype == task_subtype_feedback_loop_density)
+          cost = 1.f * wscale * count_i;
+        else if (t->subtype == task_subtype_feedback_loop_feedback)
           cost = 1.f * wscale * count_i;
         else
           error("Untreated sub-type for selfs: %s",
@@ -2106,7 +2108,14 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
           cost = 1.f * wscale * count_i * count_j;
         }        
         /* weight for feedback loop task */
-        else if (t->subtype == task_subtype_feedback_loop){
+        else if (t->subtype == task_subtype_feedback_loop_density){
+          if (t->ci->nodeID != nodeID)
+            cost = 1.f * wscale * count_i;
+          else if (t->cj->nodeID != nodeID)
+            cost = 1.f * wscale * count_j;
+          else cost = 1.f * wscale * (count_i + count_j)/2.f;
+        } 
+        else if (t->subtype == task_subtype_feedback_loop_feedback){
           if (t->ci->nodeID != nodeID)
             cost = 1.f * wscale * count_i;
           else if (t->cj->nodeID != nodeID)
@@ -2196,7 +2205,14 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
           cost = 1.f * wscale * count_i * count_j;
         } 
         /* weight for feedback loop task */
-        else if (t->subtype == task_subtype_feedback_loop){
+        else if (t->subtype == task_subtype_feedback_loop_density){
+          if (t->ci->nodeID != nodeID)
+            cost = 1.f * wscale * count_i;
+          else if (t->cj->nodeID != nodeID)
+            cost = 1.f * wscale * count_j;
+          else cost = 1.f * wscale * (count_i + count_j)/2.f;
+        } 
+        else if (t->subtype == task_subtype_feedback_loop_feedback){
           if (t->ci->nodeID != nodeID)
             cost = 1.f * wscale * count_i;
           else if (t->cj->nodeID != nodeID)
@@ -2240,8 +2256,10 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
           cost = 1.f * wscale * scount_i * count_i;
         } 
         /* weight for feedback loop task */
-        else if (t->subtype == task_subtype_feedback_loop)
-          cost = 1.f * wscale * count_i;       
+        else if (t->subtype == task_subtype_feedback_loop_density)
+          cost = 1.f * wscale * count_i;
+        else if (t->subtype == task_subtype_feedback_loop_feedback)
+          cost = 1.f * wscale * count_i;           
         
         else {
           error("Untreated sub-type for sub-selfs: %s",

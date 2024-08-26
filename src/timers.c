@@ -145,7 +145,8 @@ const char* timers_names[timer_count] = {
     "rt_collect_times",
     "kick_virtual_parts",
     "let_interact",
-    "feedback_loop",
+    "feedback_loop_density",
+    "feedback_loop_feedback",
 };
 
 /* File to store the timers */

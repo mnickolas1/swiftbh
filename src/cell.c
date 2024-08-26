@@ -581,7 +581,8 @@ void cell_clean_links(struct cell *c, void *data) {
   c->hydro.force = NULL;
   c->hydro.limiter = NULL;
   /* clean feedback loop */
-  c->hydro.feedback_loop = NULL;
+  c->hydro.feedback_loop_density = NULL;
+  c->hydro.feedback_loop_feedback = NULL;
   c->rt.rt_gradient = NULL;
   c->rt.rt_transport = NULL;
   c->grav.grav = NULL;
