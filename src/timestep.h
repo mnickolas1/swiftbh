@@ -16,6 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+ /* JETS */
+
 #ifndef SWIFT_TIMESTEP_H
 #define SWIFT_TIMESTEP_H
 
@@ -207,6 +209,22 @@ __attribute__((always_inline)) INLINE static integertime_t get_part_timestep(
   if (new_dt < e->dt_min)
     error("part (id=%lld) wants a time-step (%e) below dt_min (%e)", p->id,
           new_dt, e->dt_min);
+   
+  double dtjet = e->dt_max;
+  
+  double dx = p->x[0] - 150;
+  double dy = p->x[1] - 150;
+  double dz = p->x[2] - 300;
+
+  double r = sqrt(dx*dx + dy*dy + dz*dz);
+
+  if(r < 20)
+    dtjet = 1e-5;
+  else if(r < 40)
+    dtjet = 1e-4;
+
+  if(new_dt > dtjet) 
+    new_dt = dtjet;
 
   /* Convert to integer time */
   integertime_t new_dti = make_integer_timestep(
