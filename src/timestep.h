@@ -16,6 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  *
  ******************************************************************************/
+/* JETS */
+
 #ifndef SWIFT_TIMESTEP_H
 #define SWIFT_TIMESTEP_H
 
