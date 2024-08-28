@@ -1134,7 +1134,7 @@ int engine_estimate_nr_tasks(const struct engine *e) {
 #endif
   } 
     /* update for the feedback loop */
-    n1 += 15;
+    n1 += 30;
 
 #ifdef WITH_MPI
 
