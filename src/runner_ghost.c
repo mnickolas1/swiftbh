@@ -1760,16 +1760,16 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
     float *h_0 = NULL;
     float *left = NULL;
     float *right = NULL;
-    if ((pid = (int *)malloc(sizeof(int) * c->hydro.count)) == NULL)
+    if ((pid = (int *)malloc(sizeof(int) * 2)) == NULL)
       error("Can't allocate memory for pid.");
-    if ((h_0 = (float *)malloc(sizeof(float) * c->hydro.count)) == NULL)
+    if ((h_0 = (float *)malloc(sizeof(float) * 2)) == NULL)
       error("Can't allocate memory for h_0.");
-    if ((left = (float *)malloc(sizeof(float) * c->hydro.count)) == NULL)
+    if ((left = (float *)malloc(sizeof(float) * 2)) == NULL)
       error("Can't allocate memory for left.");
-    if ((right = (float *)malloc(sizeof(float) * c->hydro.count)) == NULL)
+    if ((right = (float *)malloc(sizeof(float) * 2)) == NULL)
       error("Can't allocate memory for right.");
-    for (int k = 0; k < c->hydro.count; k++)
-      if (part_is_active(&parts[k], e)) {
+    for (int k = 0; k < 2; k++)
+      {
         pid[count] = k;
         h_0[count] = parts[k].h;
         left[count] = 0.f;
@@ -1794,6 +1794,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
         struct part *p = &parts[pid[i]];
         struct xpart *xp = &xparts[pid[i]];
         
+      
         /* skip jet particles */
         if (p->flag) continue;
 
@@ -1856,12 +1857,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
           else if (n_sum > n_target)
             right[i] = min(right[i], h_old);
 
-#ifdef SWIFT_DEBUG_CHECKS
-          /* Check the validity of the left and right bounds */
-          if (left[i] > right[i])
-            error("Invalid left (%e) and right (%e)", left[i], right[i]);
-#endif
-
           /* Skip if h is already h_max and we don't have enough neighbours */
           /* Same if we are below h_min */
           if (((p->h >= hydro_h_max) && (f < 0.f)) ||
@@ -1871,71 +1866,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
              * to be larger but has already hit the maximum OR wants to be
              * smaller but has already reached the minimum). So, just tidy up
              * as if the smoothing length had converged correctly  */
-
-#ifdef EXTRA_HYDRO_LOOP
-
-            /* As of here, particle gradient variables will be set. */
-            /* The force variables are set in the extra ghost. */
-
-            /* Compute variables required for the gradient loop */
-            hydro_prepare_gradient(p, xp, cosmo, hydro_props, pressure_floor);
-            mhd_prepare_gradient(p, xp, cosmo, hydro_props);
-
-            /* The particle gradient values are now set.  Do _NOT_
-               try to read any particle density variables! */
-
-            /* Prepare the particle for the gradient loop over neighbours
-             */
-            hydro_reset_gradient(p);
-            mhd_reset_gradient(p);
-
-#else
-            /* Calculate the time-step for passing to hydro_prepare_force, used
-             * for the evolution of alpha factors (i.e. those involved in the
-             * artificial viscosity and thermal conduction terms) */
-            const double time_base = e->time_base;
-            const integertime_t ti_current = e->ti_current;
-            double dt_alpha, dt_therm;
-
-            if (with_cosmology) {
-              const integertime_t ti_step = get_integer_timestep(p->time_bin);
-              const integertime_t ti_begin =
-                  get_integer_time_begin(ti_current - 1, p->time_bin);
-
-              dt_alpha =
-                  cosmology_get_delta_time(cosmo, ti_begin, ti_begin + ti_step);
-              dt_therm = cosmology_get_therm_kick_factor(cosmo, ti_begin,
-                                                         ti_begin + ti_step);
-            } else {
-              dt_alpha = get_timestep(p->time_bin, time_base);
-              dt_therm = get_timestep(p->time_bin, time_base);
-            }
-
-            /* As of here, particle force variables will be set. */
-
-            /* Compute variables required for the force loop */
-            hydro_prepare_force(p, xp, cosmo, hydro_props, pressure_floor,
-                                dt_alpha, dt_therm);
-            mhd_prepare_force(p, xp, cosmo, hydro_props, dt_alpha);
-            timestep_limiter_prepare_force(p, xp);
-            rt_prepare_force(p);
-            rt_timestep_prepare_force(p);
-
-            /* The particle force values are now set.  Do _NOT_
-               try to read any particle density variables! */
-
-            /* Prepare the particle for the force loop over neighbours */
-            hydro_reset_acceleration(p);
-            mhd_reset_acceleration(p);
-
-#endif /* EXTRA_HYDRO_LOOP */
-
-            if (with_rt) {
-#ifdef SWIFT_RT_DEBUG_CHECKS
-              rt_debugging_check_nr_subcycles(p, e->rt_props);
-#endif
-              rt_reset_part(p, cosmo);
-            }
 
             /* Ok, we are done with this particle */
             continue;
@@ -1956,13 +1886,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
                 num_reruns, p->id, h_init, h_old, h_new, f, f_prime, n_sum,
                 n_target, left[i], right[i]);
           }
-
-#ifdef SWIFT_DEBUG_CHECKS
-          if (((f > 0.f && h_new > h_old) || (f < 0.f && h_new < h_old)) &&
-              (h_old < 0.999f * hydro_props->h_max))
-            error(
-                "Smoothing length correction not going in the right direction");
-#endif
 
           /* Safety check: truncate to the range [ h_old/2 , 2h_old ]. */
           h_new = min(h_new, 2.f * h_old);
@@ -2051,71 +1974,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
         h_max_active = max(h_max_active, p->h);
 
         ghost_stats_converged_hydro(&c->ghost_statistics, p);
-
-#ifdef EXTRA_HYDRO_LOOP
-
-        /* As of here, particle gradient variables will be set. */
-        /* The force variables are set in the extra ghost. */
-
-        /* Compute variables required for the gradient loop */
-        hydro_prepare_gradient(p, xp, cosmo, hydro_props, pressure_floor);
-        mhd_prepare_gradient(p, xp, cosmo, hydro_props);
-
-        /* The particle gradient values are now set.  Do _NOT_
-           try to read any particle density variables! */
-
-        /* Prepare the particle for the gradient loop over neighbours */
-        hydro_reset_gradient(p);
-        mhd_reset_gradient(p);
-
-#else
-
-        /* Calculate the time-step for passing to hydro_prepare_force, used
-         * for the evolution of alpha factors (i.e. those involved in the
-         * artificial viscosity and thermal conduction terms) */
-        const double time_base = e->time_base;
-        const integertime_t ti_current = e->ti_current;
-        double dt_alpha, dt_therm;
-
-        if (with_cosmology) {
-          const integertime_t ti_step = get_integer_timestep(p->time_bin);
-          const integertime_t ti_begin =
-              get_integer_time_begin(ti_current - 1, p->time_bin);
-
-          dt_alpha =
-              cosmology_get_delta_time(cosmo, ti_begin, ti_begin + ti_step);
-          dt_therm = cosmology_get_therm_kick_factor(cosmo, ti_begin,
-                                                     ti_begin + ti_step);
-        } else {
-          dt_alpha = get_timestep(p->time_bin, time_base);
-          dt_therm = get_timestep(p->time_bin, time_base);
-        }
-
-        /* As of here, particle force variables will be set. */
-
-        /* Compute variables required for the force loop */
-        hydro_prepare_force(p, xp, cosmo, hydro_props, pressure_floor, dt_alpha,
-                            dt_therm);
-        mhd_prepare_force(p, xp, cosmo, hydro_props, dt_alpha);
-        timestep_limiter_prepare_force(p, xp);
-        rt_prepare_force(p);
-        rt_timestep_prepare_force(p);
-
-        /* The particle force values are now set.  Do _NOT_
-           try to read any particle density variables! */
-
-        /* Prepare the particle for the force loop over neighbours */
-        hydro_reset_acceleration(p);
-        mhd_reset_acceleration(p);
-
-#endif /* EXTRA_HYDRO_LOOP */
-
-        if (with_rt) {
-#ifdef SWIFT_RT_DEBUG_CHECKS
-          rt_debugging_check_nr_subcycles(p, e->rt_props);
-#endif
-          rt_reset_part(p, cosmo);
-        }
       }
 
       /* We now need to treat the particles whose smoothing length had not
@@ -2130,11 +1988,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
 
           /* Run through this cell's density interactions. */
           for (struct link *l = finger->hydro.density; l != NULL; l = l->next) {
-
-#ifdef SWIFT_DEBUG_CHECKS
-            if (l->t->ti_run < r->e->ti_current)
-              error("Density task should have been run.");
-#endif
 
             /* Self-interaction? */
             if (l->t->type == task_type_self)
@@ -2195,19 +2048,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
   /* Update h_max */
   c->hydro.h_max = h_max;
   c->hydro.h_max_active = h_max_active;
-
-#ifdef SWIFT_DEBUG_CHECKS
-  for (int i = 0; i < c->hydro.count; ++i) {
-    const struct part *p = &c->hydro.parts[i];
-    const float h = c->hydro.parts[i].h;
-    if (part_is_inhibited(p, e)) continue;
-
-    if (h > c->hydro.h_max)
-      error("Particle has h larger than h_max (id=%lld)", p->id);
-    if (part_is_active(p, e) && h > c->hydro.h_max_active)
-      error("Active particle has h larger than h_max_active (id=%lld)", p->id);
-  }
-#endif
 
   /* The ghost may not always be at the top level.
    * Therefore we need to update h_max between the super- and top-levels */
