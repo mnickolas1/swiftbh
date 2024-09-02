@@ -1870,7 +1870,8 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
               redo += 1;
 
               /* Re-initialise everything */
-              //hydro_init_part(p, hs);
+              p->feedback_loop.ncount = 0;
+              p->feedback_loop.nmass = 0;
 
               /* Off we go ! */
               continue;
