@@ -1668,7 +1668,7 @@ void runner_do_rt_ghost1(struct runner *r, struct cell *c, int timer) {
  * @param c The cell.
  * @param timer Are we timing this ?
  */
-void runner_do_rt_ghost2(struct runner *r, struct cell *c, int timer) {
+void runner_do_rt_ghost2(struct runner *r, struct cell *c) {
 
   const struct engine *e = r->e;
   int count = c->hydro.count;

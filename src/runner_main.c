@@ -591,6 +591,9 @@ void *runner_main(void *data) {
         case task_type_let_interact:
           runner_do_let_interact(r, t->ci);
           break;
+        case task_type_jets_ghost:
+          runner_do_jets_ghost(r, t->ci);
+          break;
         case task_type_star_formation:
           runner_do_star_formation(r, t->ci, 1);
           break;
