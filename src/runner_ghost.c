@@ -1717,13 +1717,10 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
   struct part *restrict parts = c->hydro.parts;
   struct xpart *restrict xparts = c->hydro.xparts;
   const struct engine *e = r->e;
-
-  const float hydro_h_max = 10;
-  const float hydro_h_min = 1e-10;
-  const float eps = e->hydro_properties->h_tolerance;
-  const float hydro_eta_dim = pow_dimension(e->hydro_properties->eta_neighbours);
-  const int max_smoothing_iter = e->hydro_properties->max_smoothing_iterations;
-  int redo = 0, count = 0;
+  
+  double bh_des_ngb_mass = 20;
+  double BhMaxNgbMassDeviation = 10; 
+  int count = 0;
 
   /* Recurse? */
   if (c->split) {
@@ -1734,31 +1731,21 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
     }
   } else {
 
-    /* Init the list of active particles that have to be updated and their
-     * current smoothing lengths. */
-    int *pid = NULL;
-    float *h_0 = NULL;
+    /* Init left and right */
     float *left = NULL;
     float *right = NULL;
-    if ((pid = (int *)malloc(sizeof(int) * 2)) == NULL)
-      error("Can't allocate memory for pid.");
-    if ((h_0 = (float *)malloc(sizeof(float) * 2)) == NULL)
-      error("Can't allocate memory for h_0.");
     if ((left = (float *)malloc(sizeof(float) * 2)) == NULL)
       error("Can't allocate memory for left.");
     if ((right = (float *)malloc(sizeof(float) * 2)) == NULL)
       error("Can't allocate memory for right.");
     for (int k = 0; k < 2; k++)
       {
-        pid[count] = k;
-        h_0[count] = 10;
-        left[count] = 0.f;
-        right[count] = hydro_h_max;
-        ++count;
+        left[k] = 0.f;
+        right[k] = 0.f;
       }
 
     /* While there are particles that need to be updated... */
-    for (int num_reruns = 0; count > 0 && num_reruns < max_smoothing_iter;
+    for (int num_reruns = 0, redo = 2; redo > 0 && num_reruns < 48;
          num_reruns++) {
 
       /* Reset the redo-count. */
@@ -1768,139 +1755,62 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
       for (int i = 0; i < c->hydro.count; i++) {
 
         /* Get a direct pointer on the part. */
-        struct part *p = &parts[pid[i]];
-        struct xpart *xp = &xparts[pid[i]];
-        
+        struct part *p = &parts[i];
+
+        double hsml = p->h;
+        double nmass = p->feedback_loop.nmass;
+        double ncount = p->feedback_loop.ncount;
+                 
         /* get jet particles */
         if (p->flag == 1e6) {
 
-          float h_new;
-          int has_no_neighbours = 0;
+          printf("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %f, Nmass: %f\n", num_reruns, hsml, ncount, nmass);
+        
+          if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation) || nmass > (bh_des_ngb_mass + BhMaxNgbMassDeviation))
+          {
+            /* need to redo this particle */
+            redo++;
 
-          if (p->feedback_loop.nmass < 1.e-5) { /* No neighbours case */
+            if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
+              left[count] = dmax(hsml, left[count]);
+            else
+              {
+                if(right[count] != 0)
+                  {
+                    if(hsml < right[count])
+                      right[count] = hsml;
+                  }
+                    else
+                      right[count] = hsml;
+              }
 
-            /* Flag that there were no neighbours */
-            has_no_neighbours = 1;
+            if(right[count] > 0 && left[count] > 0)
+                hsml = pow(0.5 * (pow(left[count], 3) + pow(right[count], 3)), 1.0 / 3);
+            else
+              {
+                if(right[count] == 0 && left[count] == 0)
+                   error("should not occur");
 
-            /* Double h and try again */
-            h_new = 2.f * h_old;
+                if(right[count] == 0 && left[count] > 0)
+                  {
+                    hsml *= 1.26;
+                  }
 
-          } else {
-
-            /* Compute one step of the Newton-Raphson scheme */
-            const float n_sum = p->feedback_loop.ncount * h_old_dim;
-            const float n_target = hydro_eta_dim;
-            const float f = n_sum - n_target;
-            const float f_prime =
-                p->density.wcount_dh * h_old_dim +
-                hydro_dimension * p->density.wcount * h_old_dim_minus_one;
-
-            /* Improve the bisection bounds */
-            if (n_sum < n_target)
-              left[i] = max(left[i], h_old);
-            else if (n_sum > n_target)
-              right[i] = min(right[i], h_old);
-
-            /* Skip if h is already h_max and we don't have enough neighbours */
-            /* Same if we are below h_min */
-            if (((p->h >= hydro_h_max) && (f < 0.f)) ||
-                ((p->h <= hydro_h_min) && (f > 0.f))) {
-
-              /* We have a particle whose smoothing length is already set (wants
-               * to be larger but has already hit the maximum OR wants to be
-               * smaller but has already reached the minimum). So, just tidy up
-               * as if the smoothing length had converged correctly  */
-
-              /* Ok, we are done with this particle */
-              continue;
-            }
-
-            /* Normal case: Use Newton-Raphson to get a better value of h */
-
-            /* Avoid floating point exception from f_prime = 0 */
-            h_new = h_old - f / (f_prime + FLT_MIN);
-
-            /* Be verbose about the particles that struggle to converge */
-            if (num_reruns > max_smoothing_iter - 10) {
-
-              message(
-                  "Smoothing length convergence problem: iter=%d p->id=%lld "
-                  "h_init=%12.8e h_old=%12.8e h_new=%12.8e f=%f f_prime=%f "
-                  "n_sum=%12.8e n_target=%12.8e left=%12.8e right=%12.8e",
-                  num_reruns, p->id, h_init, h_old, h_new, f, f_prime, n_sum,
-                  n_target, left[i], right[i]);
-            }
-
-            /* Safety check: truncate to the range [ h_old/2 , 2h_old ]. */
-            h_new = min(h_new, 2.f * h_old);
-            h_new = max(h_new, 0.5f * h_old);
-
-            /* Verify that we are actually progrssing towards the answer */
-            h_new = max(h_new, left[i]);
-            h_new = min(h_new, right[i]);
+                if(right[count] > 0 && left[count] == 0)
+                  {
+                    hsml /= 1.26;
+                  }
+              }
           }
-
-          /* Check whether the particle has an inappropriate smoothing length */
-          if (fabsf(h_new - h_old) > eps * h_old) {
-
-            /* Ok, correct then */
-
-            /* Case where we have been oscillating around the solution */
-            if ((h_new == left[i] && h_old == right[i]) ||
-                (h_old == left[i] && h_new == right[i])) {
-
-              /* Bisect the remaining interval */
-              p->h = pow_inv_dimension(
-                  0.5f * (pow_dimension(left[i]) + pow_dimension(right[i])));
-
-            } else {
-
-              /* Normal case */
-              p->h = h_new;
-            }
-
-            /* If within the allowed range, try again */
-            if (p->h < hydro_h_max && p->h > hydro_h_min) {
-
-              /* Flag for another round of fun */
-              pid[redo] = pid[i];
-              h_0[redo] = h_0[i];
-              left[redo] = left[i];
-              right[redo] = right[i];
-              redo += 1;
-
-              /* Re-initialise everything */
-              p->feedback_loop.ncount = 0;
-              p->feedback_loop.nmass = 0;
-
-              /* Off we go ! */
-              continue;
-
-            } else if (p->h <= hydro_h_min) {
-
-              /* Ok, this particle is a lost cause... */
-              p->h = hydro_h_min;
-
-            } else if (p->h >= hydro_h_max) {
-
-              /* Ok, this particle is a lost cause... */
-              p->h = hydro_h_max;
-
-            } else {
-              error(
-                  "Fundamental problem with the smoothing length iteration "
-                  "logic.");
-            }
-          }
-        }    
-      } /* We now have a particle whose smoothing length has converged */
+          p->h = hsml;
+          count++;
+        }
+      }
 
       /* We now need to treat the particles whose smoothing length had not
         * converged again */
 
-      /* Re-set the counter for the next loop (potentially). */
-      count = redo;
-      if (count > 0) {
+      if (redo > 0) {
 
         /* Climb up the cell hierarchy. */
         for (struct cell *finger = c; finger != NULL; finger = finger->parent) {
@@ -1938,24 +1848,9 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
           }
         }
       }
-
-      if (count) {
-        warning(
-            "Smoothing length failed to converge for the following gas "
-            "particles:");
-        for (int i = 0; i < count; i++) {
-          struct part *p = &parts[pid[i]];
-          warning("ID: %lld, h: %g, wcount: %g, FLAG:%d", p->id, p->h, p->density.wcount, p->flag);
-        }
-
-        error("Smoothing length failed to converge on %i particles.", count);
-      }
-
-      /* Be clean */
-      free(left);
-      free(right);
-      free(pid);
-      free(h_0);
     }  
+    /* Be clean */
+    free(left);
+    free(right);
   }
 }
