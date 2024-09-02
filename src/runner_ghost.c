@@ -1910,35 +1910,30 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
             /* Self-interaction? */
             if (l->t->type == task_type_self)
-              runner_doself_feedback_loop_density(r, finger, parts, pid, count);
+              runner_doself_feedback_loop_density(r, finger);
 
             /* Otherwise, pair interaction? */
             else if (l->t->type == task_type_pair) {
 
               /* Left or right? */
               if (l->t->ci == finger)
-                runner_dopair_feedback_loop_density(r, finger, parts, pid,
-                                                    count, l->t->cj);
+                runner_dopair_feedback_loop_density(r, finger, l->t->cj);
               else
-                runner_dopair_feedback_loop_density(r, finger, parts, pid,
-                                                     count, l->t->ci);
+                runner_dopair_feedback_loop_density(r, finger, l->t->ci);
             }
 
             /* Otherwise, sub-self interaction? */
             else if (l->t->type == task_type_sub_self)
-              runner_dosub_self_feedback_loop_density(r, finger, parts, pid, count, NULL,
-                                          1);
+              runner_dosub_self_feedback_loop_density(r, finger);
 
             /* Otherwise, sub-pair interaction? */
             else if (l->t->type == task_type_sub_pair) {
 
               /* Left or right? */
               if (l->t->ci == finger)
-                 runner_dosub_pair_feedback_loop_density(r, finger, parts, pid, count,
-                                            l->t->cj, 1);
+                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->cj);
               else
-                 runner_dosub_pair_feedback_loop_density(r, finger, parts, pid, count,
-                                            l->t->ci, 1);
+                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->ci);
              }
           }
         }
