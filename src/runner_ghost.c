@@ -1732,14 +1732,10 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
   int redo = 0, count = 0;
 
   /* Running value of the maximal smoothing length */
-  float h_max = c->hydro.h_max;
-  float h_max_active = c->hydro.h_max_active;
+  float h_max = 10;
+  float h_max_active = 10;
 
   TIMER_TIC;
-
-  /* Anything to do here? */
-  if (c->hydro.count == 0) return;
-  if (!cell_is_active_hydro(c, e)) return;
 
   /* Recurse? */
   if (c->split) {
@@ -1781,67 +1777,39 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
     for (int num_reruns = 0; count > 0 && num_reruns < max_smoothing_iter;
          num_reruns++) {
 
-      ghost_stats_account_for_hydro(&c->ghost_statistics, num_reruns, count,
-                                    parts, pid);
+      //ghost_stats_account_for_hydro(&c->ghost_statistics, num_reruns, count,
+      //                              parts, pid);
 
       /* Reset the redo-count. */
       redo = 0;
 
-      /* Loop over the remaining active parts in this cell. */
-      for (int i = 0; i < count; i++) {
+      /* Loop over the parts in this cell. */
+      for (int i = 0; i < c->hydro.count; i++) {
 
         /* Get a direct pointer on the part. */
         struct part *p = &parts[pid[i]];
         struct xpart *xp = &xparts[pid[i]];
         
-      
-        /* skip jet particles */
-        if (p->flag) continue;
+        /* get jet particles */
+        if (p->flag == 1e6) {
 
-#ifdef SWIFT_DEBUG_CHECKS
-        /* Is this part within the timestep? */
-        if (!part_is_active(p, e)) error("Ghost applied to inactive particle");
-#endif
+          float h_new;
+          int has_no_neighbours = 0;
 
-        /* Get some useful values */
-        const float h_init = h_0[i];
-        const float h_old = p->h;
-        const float h_old_dim = pow_dimension(h_old);
-        const float h_old_dim_minus_one = pow_dimension_minus_one(h_old);
+          if (p->density.wcount < 1.e-5 * kernel_root) { /* No neighbours case */
 
-        float h_new;
-        int has_no_neighbours = 0;
+            //ghost_stats_no_ngb_hydro_iteration(&c->ghost_statistics, num_reruns);
 
-        if (p->density.wcount < 1.e-5 * kernel_root) { /* No neighbours case */
+            /* Flag that there were no neighbours */
+            has_no_neighbours = 1;
 
-          ghost_stats_no_ngb_hydro_iteration(&c->ghost_statistics, num_reruns);
+            /* Double h and try again */
+            h_new = 2.f * h_old;
 
-          /* Flag that there were no neighbours */
-          has_no_neighbours = 1;
+          } else {
 
-          /* Double h and try again */
-          h_new = 2.f * h_old;
-
-        } else {
-
-          /* Finish the density calculation */
-          hydro_end_density(p, cosmo);
-          mhd_end_density(p, cosmo);
-          chemistry_end_density(p, chemistry, cosmo);
-          star_formation_end_density(p, xp, star_formation, cosmo);
-
-          /* Are we using the alternative definition of the
-             number of neighbours? */
-          if (use_mass_weighted_num_ngb) {
-#if defined(GIZMO_MFV_SPH) || defined(GIZMO_MFM_SPH) || defined(SHADOWFAX_SPH)
-            error(
-                "Can't use alternative neighbour definition with this scheme!");
-#else
-            const float inv_mass = 1.f / hydro_get_mass(p);
-            p->density.wcount = p->rho * inv_mass;
-            p->density.wcount_dh = p->density.rho_dh * inv_mass;
-#endif
-          }
+            /* Finish the density calculation */
+            //hydro_end_density(p, cosmo);
 
           /* Compute one step of the Newton-Raphson scheme */
           const float n_sum = p->density.wcount * h_old_dim;
@@ -2059,4 +2027,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c, int timer) {
   }
 
   if (timer) TIMER_TOC(timer_do_ghost);
+  
+  }
 }
