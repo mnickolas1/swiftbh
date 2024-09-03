@@ -1767,6 +1767,11 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
         /* get jet particles */
         if (p->flag == 1e6) {
 
+          if (p->x[2] > 300)
+            count = 0;
+          if (p->x[2] < 300)
+            count = 1;
+
           printf("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %f, Nmass: %f\n", num_reruns, hsml, ncount, nmass);
         
           if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation) || nmass > (bh_des_ngb_mass + BhMaxNgbMassDeviation))
@@ -1804,9 +1809,11 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
                     hsml /= 1.26;
                   }
               }
+
+            p->h = hsml;
+            p->feedback_loop.nmass = 0;
+            p->feedback_loop.ncount = 0;  
           }
-          p->h = hsml;
-          count++;
         }
       }
 
