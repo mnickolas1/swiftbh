@@ -1931,6 +1931,7 @@ int cell_unskip_hydro_tasks(struct cell *c, struct scheduler *s) {
       scheduler_activate(s, l->t);
     if (c->hydro.kick_virtual_parts != NULL) scheduler_activate(s, c->hydro.kick_virtual_parts);
     if (c->hydro.let_interact != NULL) scheduler_activate(s, c->hydro.let_interact);
+    if (c->hydro.jets_ghost != NULL) scheduler_activate(s, c->hydro.jets_ghost);
 #ifdef WITH_CSDS
     if (c->csds != NULL) scheduler_activate(s, c->csds);
 #endif

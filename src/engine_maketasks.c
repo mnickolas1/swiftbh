@@ -1662,8 +1662,6 @@ void engine_make_hierarchical_tasks_hydro(struct engine *e, struct cell *c,
       scheduler_addunlock(s, c->super->kick2, c->hydro.kick_virtual_parts);
 
       scheduler_addunlock(s, c->hydro.kick_virtual_parts, c->hydro.let_interact);
-      
-      //scheduler_addunlock(s, c->hydro.let_interact, c->super->timestep);
 
       /* Subgrid tasks: feedback */
       if (with_feedback) {
@@ -2745,7 +2743,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
 
       /* create the task dependencies */
       scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
-      scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+      scheduler_addunlock(sched, t_feedback_loop_density, ci->hydro.jets_ghost);
+      scheduler_addunlock(sched, ci->hydro.jets_ghost, t_feedback_loop_feedback);
       scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
     }
 
@@ -3122,7 +3121,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         }
 
         scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
-        scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+        scheduler_addunlock(sched, t_feedback_loop_density, ci->hydro.jets_ghost);
+        scheduler_addunlock(sched, ci->hydro.jets_ghost, t_feedback_loop_feedback);
         scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
 
       } else /*(ci->nodeID != nodeID) */ {
@@ -3292,7 +3292,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           }
 
           scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
-          scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
+          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
           scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
         }
 
@@ -3596,7 +3597,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
 
       /* create the task dependencies */
       scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
-      scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+      scheduler_addunlock(sched, t_feedback_loop_density, ci->hydro.jets_ghost);
+      scheduler_addunlock(sched, ci->hydro.jets_ghost, t_feedback_loop_feedback);
       scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
     }
 
@@ -3984,7 +3986,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
         }
          
         scheduler_addunlock(sched, ci->hydro.let_interact, t_feedback_loop_density);
-        scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+        scheduler_addunlock(sched, t_feedback_loop_density, ci->hydro.jets_ghost);
+        scheduler_addunlock(sched, ci->hydro.jets_ghost, t_feedback_loop_feedback);
         scheduler_addunlock(sched, t_feedback_loop_feedback, ci->super->timestep);
 
 
@@ -4154,7 +4157,8 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           }
 
           scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
-          scheduler_addunlock(sched, t_feedback_loop_density, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
+          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
           scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
 
         }
