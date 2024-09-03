@@ -62,6 +62,11 @@
 #undef FUNCTION_TASK_LOOP
 #undef FUNCTION
 
+/* Import the feedback loop functions. */
+#define FUNCTION density
+#include "runner_doiact_feedback_loop.h"
+#undef FUNCTION
+
 /**
  * @brief Intermediate task after the density to check that the smoothing
  * lengths are correct.
