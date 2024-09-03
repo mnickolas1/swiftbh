@@ -1673,7 +1673,7 @@ void runner_do_rt_ghost1(struct runner *r, struct cell *c, int timer) {
  * @param c The cell.
  * @param timer Are we timing this ?
  */
-void runner_do_rt_ghost2(struct runner *r, struct cell *c) {
+void runner_do_rt_ghost2(struct runner *r, struct cell *c, int timer) {
 
   const struct engine *e = r->e;
   int count = c->hydro.count;
@@ -1777,7 +1777,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
             redo++;
 
             if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
-              left[count] = dmax(hsml, left[count]);
+              left[count] = max(hsml, left[count]);
             else
               {
                 if(right[count] != 0)
