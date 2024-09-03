@@ -1729,7 +1729,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
   if (c->split) {
     for (int k = 0; k < 8; k++) {
       if (c->progeny[k] != NULL) {
-        runner_do_ghost(r, c->progeny[k], 0);
+        runner_do_jets_ghost(r, c->progeny[k]);
       }
     }
   } else {
