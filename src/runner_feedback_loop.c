@@ -40,16 +40,16 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
      
   p1 = sqrt(2 * m * (K0 + dE)) - p0;
 
-  xpj->v_full[0] += kick_vector[0] * p1;
-  xpj->v_full[1] += kick_vector[1] * p1;
-  xpj->v_full[2] += kick_vector[2] * p1;
+  xpj->v_full[0] += kick_vector[0] * p1 / pj->mass;
+  xpj->v_full[1] += kick_vector[1] * p1 / pj->mass;
+  xpj->v_full[2] += kick_vector[2] * p1 / pj->mass;
 
   /* Impose maximal viscosity */
-  hydro_diffusive_feedback_reset(pj);
+  //hydro_diffusive_feedback_reset(pj);
 
   /* Update the signal velocity */
   //hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, sqrtf(2. * delta_u_jet));
 
   /* Synchronize particle on the time-line */
-  timestep_sync_part(pj);
+  //timestep_sync_part(pj);
 }
