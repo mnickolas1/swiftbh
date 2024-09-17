@@ -167,13 +167,8 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
   }
 
   /* Otherwise, compute self-interaction. */
-  else {
-
-    /* Drift the cell to the current timestep if needed. */
-    //if (!CELL_ARE_PART_DRIFTED(ci, r->e)) error("Interacting undrifted cell.");
-
+  else 
     DOSELF1_NEW(r, ci);
-  }
 }
 
 void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
@@ -200,13 +195,6 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   }
 
   /* Otherwise, compute the pair directly. */
-  else {
-
-    /* Make sure both cells are drifted to the current timestep. */
-    //if (!CELL_ARE_PART_DRIFTED(ci, e) || !CELL_ARE_PART_DRIFTED(cj, e))
-    //  error("Interacting undrifted cells.");
-
-    /* Compute the interactions. */
+  else 
     DOPAIR1_NEW(r, ci, cj);
-  }
 }
