@@ -4092,8 +4092,9 @@ void jet_in(struct engine *e, int myrank){
       e->xyz[1] = y;
       e->xyz[2] = z;
     }
-
-    MPI_Bcast(e->xyz, 3, MPI_DOUBLE, 0, MPI_COMM_WORLD);    
+#ifdef WITH_MPI
+    MPI_Bcast(e->xyz, 3, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+#endif    
     //if (myrank == 0) 
       //printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
   }
