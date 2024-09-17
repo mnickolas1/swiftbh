@@ -24,7 +24,7 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
       double pix[3];
       for (int k = 0; k < 3; k++) pix[k] = pi->x[k];
       const float hi = pi->h;
-      const float hig2 = hi * hi * kernel_gamma2;
+      const float hi2 = hi * hi;
 
       /* Loop over the other particles .*/
       for (int pjd = 0; pjd < count; pjd++) {
@@ -45,7 +45,7 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
         }
 
         /* Hit or miss? */
-        if (r2 < hig2) {
+        if (r2 < hi2) {
           FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
         }
       } /* loop over all other particles. */
@@ -75,7 +75,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     if(pi->flag == 1e6) {
 
       /* Get some additional information about pi */
-      const float hig2 = hi * hi * kernel_gamma2;
+      const float hi2 = hi * hi;
       const float pix = pi->x[0];
       const float piy = pi->x[1];
       const float piz = pi->x[2];
@@ -98,7 +98,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
         float dx[3] = {pix - pjx, piy - pjy, piz - pjz};
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
-        if (r2 < hig2) {
+        if (r2 < hi2) {
           FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
         }
       } /* loop over the parts in cj. */
@@ -117,7 +117,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     if(pj->flag == 1e6) {
 
       /* Get some additional information about pj */
-      const float hjg2 = hj * hj * kernel_gamma2;
+      const float hj2 = hj * hj;
       const float pjx = pj->x[0];
       const float pjy = pj->x[1];
       const float pjz = pj->x[2];
@@ -140,7 +140,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
         float dx[3] = {pjx - pix, pjy - piy, pjz - piz};
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
-        if (r2 < hjg2) {
+        if (r2 < hj2) {
             FEEDBACK_LOOP(r, pj, pi, xpj, xpi);
         }
       } /* loop over the parts in ci. */
