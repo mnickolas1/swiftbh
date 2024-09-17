@@ -4070,27 +4070,30 @@ void jet_in(struct engine *e, int myrank){
   if((Pj * (e->time) >= e->feedback_count * Mj * Vj*Vj) && (e->feedback_flag < 0) && (e->count)){
     e->feedback_flag = 1;
     e->count--;
+     
+    if(myrank == 0){
+      unsigned long seed = mix(clock(), time(NULL), getpid());
+      srand(seed);
 
-    unsigned long seed = mix(clock(), time(NULL), getpid());
-    srand(seed);
+      double phi, theta;
 
-    double phi, theta;
+      // Generate random angles for phi (azimuthal angle) and theta (polar angle)
+      phi = DEG_TO_RAD(rand() % 360);
+      if(rand() % 2 == 0)
+        theta = DEG_TO_RAD(rand() % 21 - 10);
+      else
+        theta = DEG_TO_RAD(rand() % 21 + 170);
+      // Calculate x, y, and z components
+      double x = cos(phi) * sin(theta);
+      double y = sin(phi) * sin(theta);
+      double z = cos(theta);
 
-    // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-    phi = DEG_TO_RAD(rand() % 360);
-    if(rand() % 2 == 0)
-      theta = DEG_TO_RAD(rand() % 21 - 10);
-    else
-      theta = DEG_TO_RAD(rand() % 21 + 170);
-    // Calculate x, y, and z components
-    double x = cos(phi) * sin(theta);
-    double y = sin(phi) * sin(theta);
-    double z = cos(theta);
+      e->xyz[0] = x;
+      e->xyz[1] = y;
+      e->xyz[2] = z;
+    }
 
-    e->xyz[0] = x;
-    e->xyz[1] = y;
-    e->xyz[2] = z;
-    
+    MPI_Bcast(e->xyz, 3, MPI_DOUBLE, 0, MPI_COMM_WORLD);    
     //if (myrank == 0) 
       //printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
   }
