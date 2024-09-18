@@ -687,6 +687,11 @@ double mjet;
 int count;
 
 double xyz[3];
+
+double mass;
+double energy;
+double mass_full;
+double energy_full;
 };
 
 /* Function prototypes, engine.c. */

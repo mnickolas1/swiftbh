@@ -4095,8 +4095,6 @@ void jet_in(struct engine *e, int myrank){
 #ifdef WITH_MPI
     MPI_Bcast(e->xyz, 3, MPI_DOUBLE, 0, MPI_COMM_WORLD);
 #endif    
-    //if (myrank == 0) 
-      //printf("\nFEEDBACK_IN,  COUNT:%d\n", e->count);
   }
 }
 
@@ -4106,8 +4104,11 @@ void jet_out(struct engine *e, int myrank){
   if(e->feedback_flag > 0){
     e->feedback_flag = -1;
     e->feedback_count++;
-
-    //if (myrank == 0) 
-      //printf("\nFEEDBACK_OUT, COUNT:%d\n", e->count);
   }
+#ifdef WITH_MPI 
+  MPI_Allreduce(&e->mass, &e->mass_full, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);   
+  MPI_Allreduce(&e->energy, &e->energy_full, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+#endif   
+  if (myrank == 0) 
+    printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass_full, e->energy_full);
 }

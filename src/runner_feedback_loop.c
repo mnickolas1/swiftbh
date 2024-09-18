@@ -44,6 +44,9 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   xpj->v_full[1] += kick_vector[1] * p1 / pj->mass;
   xpj->v_full[2] += kick_vector[2] * p1 / pj->mass;
 
+  atomic_add_d(&e->mass, Mj * m/pi->feedback_loop.nmass);
+  atomic_add_d(&e->energy, Fkin * m/pi->feedback_loop.nmass);
+
   /* Impose maximal viscosity */
   //hydro_diffusive_feedback_reset(pj);
 
