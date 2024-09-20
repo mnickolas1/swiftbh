@@ -20,7 +20,7 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   const struct engine *e = r->e;
   const struct unit_system *us = e->internal_units;
 
-  double m, p0, p1, pfull, dm, dE, K0, kick_vector[3];
+  double m, p0, p1, dm, dE, dK, dU, K0, E0, kick_vector[3];
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs; 
   double Mj = e->mjet;
   double Fkin = 1./2. * Mj * Vj * Vj; 
@@ -37,17 +37,24 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
 
   p0 = sqrt(pow(xpj->v_full[0]*m, 2) + pow(xpj->v_full[1]*m, 2) + pow(xpj->v_full[2]*m, 2));
   K0 = p0*p0 / (2*m);
+  E0 = K0;
      
-  p1 = sqrt(2 * m * (K0 + dE)) - p0;
+  p1 = sqrt(2 * pj->mass * (E0 + dE)) - p0;
 
+  /* Add kinetic energy */
   xpj->v_full[0] += kick_vector[0] * p1 / pj->mass;
   xpj->v_full[1] += kick_vector[1] * p1 / pj->mass;
   xpj->v_full[2] += kick_vector[2] * p1 / pj->mass;
 
-  pfull = (pow(xpj->v_full[0]*m,2) + pow(xpj->v_full[1]*m,2) + pow(xpj->v_full[2]*m,2))/2/m;
+  dK = (pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2))/(2*pj->mass) - E0;
+  
+  dU = dE - dK;
+  
+  /* Add thermal energy*/
+  pj->u += dU/pj->mass;
 
   atomic_add_d(&e->mass, dm);
-  atomic_add_d(&e->energy, pfull);
+  atomic_add_d(&e->energy, dE);
 
   /* Impose maximal viscosity */
   //hydro_diffusive_feedback_reset(pj);
