@@ -17,7 +17,7 @@ void runner_iact_feedback_loop_density(struct runner *r, struct part *pi, struct
 /* function driving the feedback loop feedback */
 void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struct part *pj, struct xpart *xpi, struct xpart *xpj){
   
-  const struct engine *e = r->e;
+  struct engine *e = r->e;
   const struct unit_system *us = e->internal_units;
 
   double m, p0, p1, dm, dE, dK, dU, K0, E0, kick_vector[3];
