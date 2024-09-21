@@ -3272,6 +3272,11 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           if (with_timestep_limiter) {
             scheduler_addunlock(sched, cj->hydro.super->hydro.drift, t_limiter);
           }
+
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
+          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
+          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
         }
 
         if (ci->super != cj->super) {
@@ -3290,13 +3295,7 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
               (bcount_i > 0 || bcount_j > 0)) {
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
-
-          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
-          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
-          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
-          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
         }
-
       } else /*(cj->nodeID != nodeID) */ {
         if (with_feedback) {
 #ifdef EXTRA_STAR_LOOPS
@@ -4137,6 +4136,11 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
           if (with_timestep_limiter) {
             scheduler_addunlock(sched, cj->hydro.super->hydro.drift, t_limiter);
           }
+
+          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
+          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
+          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
+          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
         }
 
         if (ci->super != cj->super) {
@@ -4155,12 +4159,6 @@ void engine_make_extra_hydroloop_tasks_mapper(void *map_data, int num_elements,
               (bcount_i > 0 || bcount_j > 0)) {
             scheduler_addunlock(sched, t_bh_feedback, cj->super->timestep_sync);
           }
-
-          scheduler_addunlock(sched, cj->hydro.let_interact, t_feedback_loop_density);
-          scheduler_addunlock(sched, t_feedback_loop_density, cj->hydro.jets_ghost);
-          scheduler_addunlock(sched, cj->hydro.jets_ghost, t_feedback_loop_feedback);
-          scheduler_addunlock(sched, t_feedback_loop_feedback, cj->super->timestep);
-
         }
       } else /* cj->nodeID != nodeID */ {
         if (with_feedback) {
