@@ -219,9 +219,9 @@ __attribute__((always_inline)) INLINE static integertime_t get_part_timestep(
   double r = sqrt(dx*dx + dy*dy + dz*dz);
 
   if(r < 20)
-    dtjet = 1e-5;
+    dtjet = 1e-6;
   else if(r < 40)
-    dtjet = 1e-4;
+    dtjet = 1e-5;
 
   if(new_dt > dtjet) 
     new_dt = dtjet;
