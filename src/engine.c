@@ -4063,7 +4063,7 @@ void jet_in(struct engine *e, int myrank){
 
   const struct unit_system *us = e->internal_units;
 
-  double Pj = pow(10,46)*pow(us->UnitTime_in_cgs,3)/us->UnitMass_in_cgs/pow(us->UnitLength_in_cgs,2);
+  double Pj = 3*pow(10,45)*pow(us->UnitTime_in_cgs,3)/us->UnitMass_in_cgs/pow(us->UnitLength_in_cgs,2);
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
   double Mj = e->mjet; //*10^6 Solar Masses
 
