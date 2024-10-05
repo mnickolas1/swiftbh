@@ -42,26 +42,30 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   p1 = sqrt(2 * pj->mass * (E0 + dE)) - p0;
 
   /* Add kinetic energy */
+  
   xpj->v_full[0] += kick_vector[0] * p1 / pj->mass;
   xpj->v_full[1] += kick_vector[1] * p1 / pj->mass;
   xpj->v_full[2] += kick_vector[2] * p1 / pj->mass;
-
+ 
   dK = (pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2))/(2*pj->mass) - E0;
-  
-  dU = dE - dK;
-  
+
   /* Add thermal energy*/
-  pj->u += dU/pj->mass;
+  
+  struct cosmology *cosmo = e->cosmology;
+
+  dU = dE - dK;
+  const double u_new = hydro_get_physical_internal_energy(pj, xpj, cosmo) + dU;
+     
+  hydro_set_physical_internal_energy(pj, xpj, cosmo, u_new);
+  hydro_set_drifted_physical_internal_energy(pj, cosmo, NULL, u_new);
 
   atomic_add_d(&e->mass, dm);
   atomic_add_d(&e->energy, dE);
 
   /* Impose maximal viscosity */
-  //hydro_diffusive_feedback_reset(pj);
-
+  hydro_diffusive_feedback_reset(pj);
   /* Update the signal velocity */
-  //hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, sqrtf(2. * delta_u_jet));
-
+  hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, p1 / pj->mass);
   /* Synchronize particle on the time-line */
-  //timestep_sync_part(pj);
+  timestep_sync_part(pj);
 }
