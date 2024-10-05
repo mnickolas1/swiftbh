@@ -43,9 +43,9 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
 
   /* Add kinetic energy */
   
-  xpj->v_full[0] += kick_vector[0] * p1 / pj->mass;
-  xpj->v_full[1] += kick_vector[1] * p1 / pj->mass;
-  xpj->v_full[2] += kick_vector[2] * p1 / pj->mass;
+  xpj->v_full[0] = (xpj->v_full[0] * m + kick_vector[0] * p1) / pj->mass;
+  xpj->v_full[1] = (xpj->v_full[1] * m + kick_vector[1] * p1) / pj->mass;
+  xpj->v_full[2] = (xpj->v_full[2] * m + kick_vector[2] * p1) / pj->mass;
  
   dK = (pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2))/(2*pj->mass) - E0;
 
