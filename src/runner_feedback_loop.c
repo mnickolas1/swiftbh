@@ -65,7 +65,7 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   /* Impose maximal viscosity */
   hydro_diffusive_feedback_reset(pj);
   /* Update the signal velocity */
-  hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, p1 / pj->mass);
+  //hydro_set_v_sig_based_on_velocity_kick(pj, cosmo, p1 / pj->mass);
   /* Synchronize particle on the time-line */
-  timestep_sync_part(pj);
+  //timestep_sync_part(pj);
 }
