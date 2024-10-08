@@ -4043,21 +4043,6 @@ void engine_struct_restore(struct engine *e, FILE *stream) {
 
 #define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
 
-// Robert Jenkins' 96 bit Mix Function
-unsigned long mix(unsigned long a, unsigned long b, unsigned long c)
-{
-    a=a-b;  a=a-c;  a=a^(c >> 13);
-    b=b-c;  b=b-a;  b=b^(a << 8);
-    c=c-a;  c=c-b;  c=c^(b >> 13);
-    a=a-b;  a=a-c;  a=a^(c >> 12);
-    b=b-c;  b=b-a;  b=b^(a << 16);
-    c=c-a;  c=c-b;  c=c^(b >> 5);
-    a=a-b;  a=a-c;  a=a^(c >> 3);
-    b=b-c;  b=b-a;  b=b^(a << 10);
-    c=c-a;  c=c-b;  c=c^(b >> 15);
-    return c;
-}
-
 /* function to initialize jet feedback */
 void jet_in(struct engine *e, int myrank){
 
@@ -4072,21 +4057,17 @@ void jet_in(struct engine *e, int myrank){
     e->count--;
      
     if(myrank == 0){
-      unsigned long seed = mix(clock(), time(NULL), getpid());
-      srand(seed);
 
-      double phi, theta;
+      double phi = ((double)rand() / RAND_MAX) * 2 * M_PI;
 
-      // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-      phi = DEG_TO_RAD(rand() % 360);
-      if(rand() % 2 == 0)
-        theta = DEG_TO_RAD(rand() % 21 - 10);
-      else
-        theta = DEG_TO_RAD(rand() % 21 + 170);
-      // Calculate x, y, and z components
-      double x = cos(phi) * sin(theta);
-      double y = sin(phi) * sin(theta);
-      double z = cos(theta);
+      // Generate a random value for cosine(theta) to ensure uniform distribution in the cone
+      double cos_theta = ((double)rand() / RAND_MAX) * (cos(DEG_TO_RAD(10)) - 1) + 1;
+      double theta = acos(cos_theta); 
+
+      // Convert spherical coordinates to Cartesian coordinates
+      double x = sin(theta) * cos(phi); 
+      double y = sin(theta) * sin(phi);  
+      double z = cos(theta);              
 
       e->xyz[0] = x;
       e->xyz[1] = y;
