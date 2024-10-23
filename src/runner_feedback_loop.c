@@ -18,9 +18,11 @@ void runner_iact_feedback_loop_density(struct runner *r, struct part *pi, struct
 void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struct part *pj, struct xpart *xpi, struct xpart *xpj){
   
   struct engine *e = r->e;
+  struct cosmology *cosmo = e->cosmology;
   const struct unit_system *us = e->internal_units;
 
-  double m, p0, p1, dm, dE, dK, dU, K0, E0, kick_vector[3];
+  double m, p0, p1, dm, dE, E0, K0, U0, u0;
+  double E, K, U, u, kick_vector[3];
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs; 
   double Mj = e->mjet;
   double Fkin = 1./2. * Mj * Vj * Vj; 
@@ -37,9 +39,8 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
 
   p0 = sqrt(pow(xpj->v_full[0]*m, 2) + pow(xpj->v_full[1]*m, 2) + pow(xpj->v_full[2]*m, 2));
   K0 = p0*p0 / (2*m);
-  E0 = K0;
      
-  p1 = sqrt(2 * pj->mass * (E0 + dE)) - p0;
+  p1 = sqrt(2 * pj->mass * (K0 + dE)) - p0;
 
   /* Add kinetic energy */
   
@@ -47,17 +48,19 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
   xpj->v_full[1] = (xpj->v_full[1] * m + kick_vector[1] * p1) / pj->mass;
   xpj->v_full[2] = (xpj->v_full[2] * m + kick_vector[2] * p1) / pj->mass;
  
-  dK = (pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2))/(2*pj->mass) - E0;
+  K = (pow(xpj->v_full[0]*pj->mass, 2) + pow(xpj->v_full[1]*pj->mass, 2) + pow(xpj->v_full[2]*pj->mass, 2))/(2*pj->mass);
 
   /* Add thermal energy*/
-  
-  struct cosmology *cosmo = e->cosmology;
 
-  dU = dE - dK;
-  const double u_new = hydro_get_physical_internal_energy(pj, xpj, cosmo) + dU;
+  u0 = hydro_get_physical_internal_energy(pj, xpj, cosmo);
+  U0 = u0 * m;
+  E0 = U0 + K0;
+  E = E0 + dE;
+  U = E - K;
+  u = U / pj->mass; 
      
-  hydro_set_physical_internal_energy(pj, xpj, cosmo, u_new);
-  hydro_set_drifted_physical_internal_energy(pj, cosmo, NULL, u_new);
+  hydro_set_physical_internal_energy(pj, xpj, cosmo, u);
+  hydro_set_drifted_physical_internal_energy(pj, cosmo, NULL, u);
 
   atomic_add_d(&e->mass, dm);
   atomic_add_d(&e->energy, dE);
