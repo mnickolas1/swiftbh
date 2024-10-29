@@ -212,9 +212,9 @@ __attribute__((always_inline)) INLINE static integertime_t get_part_timestep(
    
   double dtjet = e->dt_max;
   
-  double dx = p->x[0] - 150;
-  double dy = p->x[1] - 150;
-  double dz = p->x[2] - 300;
+  double dx = p->x[0] - e->s->dim[0];
+  double dy = p->x[1] - e->s->dim[1];
+  double dz = p->x[2] - e->s->dim[2];
 
   double r = sqrt(dx*dx + dy*dy + dz*dz);
 
