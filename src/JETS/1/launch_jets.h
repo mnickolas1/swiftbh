@@ -14,11 +14,6 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
   //double dx, dy, dz;
 
-  //double BH_pos[3];
-  //BH_pos[0] = 150;
-  //BH_pos[1] = 150;
-  //BH_pos[2] = 300;
-
   if(e->feedback_flag > 0) {  
     if (c->split) {
       for (int k = 0; k < 8; k++)
@@ -35,11 +30,11 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
           if (p->flag == e->count || p->flag == -e->count)
             {  
               if(p->flag == e->count) printf("\nKicking Particles -> FeedbackCount:%d, Count:%d\n", e->feedback_count, e->count);
-               
+
               double x = e->xyz[0];
               double y = e->xyz[1];
               double z = e->xyz[2];
-              
+
               if (p->flag == e->count)
                 {
                   xp->v_full[0] +=  Vj * x;
@@ -55,9 +50,9 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
                 }
 
               /*
-              dx = p->x[0] - BH_pos[0];
-              dy = p->x[1] - BH_pos[1];
-              dz = p->x[2] - BH_pos[2];
+              dx = p->x[0] - e->s->dim[0];
+              dy = p->x[1] - e->s->dim[1];
+              dz = p->x[2] - e->s->dim[2];
             
               xp->v_full[0] +=  Vj * dx / sqrt(dx*dx + dy*dy + dz*dz);
               xp->v_full[1] +=  Vj * dy / sqrt(dx*dx + dy*dy + dz*dz);
