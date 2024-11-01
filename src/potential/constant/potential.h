@@ -73,7 +73,7 @@ __attribute__((always_inline)) INLINE static float external_gravity_timestep(
  */
  /* define potential for stratified rho jets */
 __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
-    struct runner *r, double time, const struct external_potential* potential,
+    struct runner *run, double time, const struct external_potential* potential,
     const struct phys_const* const phys_const, struct gpart* g) {
 
   if(g->flag) return;
