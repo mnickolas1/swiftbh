@@ -77,6 +77,8 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
     const struct phys_const* const phys_const, struct gpart* g) {
 
   if(g->flag) return;
+
+  const struct engine *e = run->e;
   
   double rc   = 10;
   double beta = 0.38;  
