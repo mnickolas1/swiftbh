@@ -72,13 +72,10 @@ __attribute__((always_inline)) INLINE static float external_gravity_timestep(
  * @param g Pointer to the g-particle data.
  */
  /* define potential for stratified rho jets */
-__attribute__((always_inline)) INLINE static void external_gravity_acceleration(
-    struct runner *run, double time, const struct external_potential* potential,
+__attribute__((always_inline)) INLINE static void external_gravity_acceleration(double time, const struct external_potential* potential,
     const struct phys_const* const phys_const, struct gpart* g) {
 
   if(g->flag) return;
-
-  const struct engine *e = run->e;
   
   double rc   = 10;
   double beta = 0.38;  
@@ -94,9 +91,9 @@ __attribute__((always_inline)) INLINE static void external_gravity_acceleration(
   
   double r, dx, dy, dz;
   
-  dx = g->x[0] - e->s->dim[0];
-  dy = g->x[1] - e->s->dim[1];
-  dz = g->x[2] - e->s->dim[2];
+  dx = g->x[0] - 150;
+  dy = g->x[1] - 150;
+  dz = g->x[2] - 300;
   
   r = sqrtf(dx * dx + dy * dy + dz * dz);
 
