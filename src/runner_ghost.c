@@ -1768,9 +1768,9 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
         /* get jet particles */
         if (p->flag == 1e6) {
 
-          if (p->x[2] > e->s->dim[2])
+          if (p->x[2] > e->s->dim[2]/2)
             count = 0;
-          if (p->x[2] < e->s->dim[2])
+          if (p->x[2] < e->s->dim[2]/2)
             count = 1;
 
           printf("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %f, Nmass: %f\n", num_reruns, hsml, ncount, nmass);
