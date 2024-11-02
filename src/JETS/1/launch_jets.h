@@ -89,7 +89,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
         struct part *restrict p = &parts[i];
         double radius = sqrt(pow(p->x[0] - e->s->dim[0]/2, 2) + pow(p->x[1] - e->s->dim[1]/2, 2) + pow(p->x[2] - e->s->dim[2]/2, 2));
 
-        if(p->flag && radius>10)
+        if(p->flag && radius>10 && radius<20)
           {
             printf("\nDestroying Particles -> Count:%d\n", abs(p->flag));
             p->flag = 0;

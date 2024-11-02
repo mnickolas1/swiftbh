@@ -4084,8 +4084,5 @@ void jet_out(struct engine *e, int myrank){
   if(e->feedback_flag > 0){
     e->feedback_flag = -1;
     e->feedback_count++;
-
-    //if (myrank == 0) 
-      //printf("\nFEEDBACK_OUT, COUNT:%d\n", e->count);
   }
 }

@@ -223,7 +223,10 @@ __attribute__((always_inline)) INLINE static integertime_t get_part_timestep(
     dtjet = 1e-6;
   else if(r < 40)
     dtjet = 1e-5;
-
+  
+  if(p->flag)
+    dtjet = 1e-6;
+  
   if(new_dt > dtjet) 
     new_dt = dtjet;
 
