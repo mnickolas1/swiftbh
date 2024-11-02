@@ -98,7 +98,7 @@ void runner_do_let_interact(struct runner *r, struct cell *c){
             continue;
           }
 
-        if(p->flag && radius>10)
+        if(p->flag && radius>10 && radius<20)
           {
             printf("\nDestroying Particles -> Count:%d\n", abs(p->flag));
             p->flag = 1e6;
