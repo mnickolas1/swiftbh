@@ -687,7 +687,8 @@ double mjet;
 int count;
 
 double xyz[3];
-
+double ncount[2];
+double nmass[2];
 double mass;
 double energy;
 };
