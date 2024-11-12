@@ -99,7 +99,14 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hi2) {
-          FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
+          if(ci->nodeID == engine_rank)
+            FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
+#endif
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_FEEDBACK)
+          if(cj->nodeID == engine_rank)
+            FEEDBACK_LOOP(r, pi, pj, xpi, xpj);
+#endif
         }
       } /* loop over the parts in cj. */
     }   /* get jet particles */
@@ -141,7 +148,14 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
         const float r2 = dx[0] * dx[0] + dx[1] * dx[1] + dx[2] * dx[2];
         /* Hit or miss? */
         if (r2 < hj2) {
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
+          if(cj->nodeID == engine_rank)
             FEEDBACK_LOOP(r, pj, pi, xpj, xpi);
+#endif
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_FEEDBACK)
+          if(ci->nodeID == engine_rank)
+            FEEDBACK_LOOP(r, pj, pi, xpj, xpi);
+#endif
         }
       } /* loop over the parts in ci. */
     }   /* get jet particles */
