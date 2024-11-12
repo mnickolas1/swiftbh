@@ -1872,28 +1872,19 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
       /* Get a direct pointer on the part. */
       struct part *p = &parts[i];
-
       double nmass = p->feedback_loop.nmass;
-      double ncount = p->feedback_loop.ncount;
                  
       /* get jet particles */
       if (p->flag == 1e6) {
 
-        if (p->x[2] > e->s->dim[2]/2) {
+        if (p->x[2] > e->s->dim[2]/2) 
           e->nmass[0] = nmass;
-          e->ncount[0] = ncount;
-          MPI_Bcast(&e->nmass[0], 1, MPI_DOUBLE, e->nodeID, MPI_COMM_WORLD);
-          MPI_Bcast(&e->ncount[0], 1, MPI_DOUBLE, e->nodeID, MPI_COMM_WORLD);
-        }
 
-        if (p->x[2] < e->s->dim[2]/2) {
+        if (p->x[2] < e->s->dim[2]/2)
           e->nmass[1] = nmass;
-          e->ncount[1] = ncount;
-          MPI_Bcast(&e->nmass[1], 1, MPI_DOUBLE, e->nodeID, MPI_COMM_WORLD);
-          MPI_Bcast(&e->ncount[1], 1, MPI_DOUBLE, e->nodeID, MPI_COMM_WORLD);
-        }
-
       }
     }
+
+
   }
 }
