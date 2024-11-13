@@ -113,14 +113,14 @@ void runner_do_send_virtual_parts(struct runner *r, struct cell *c){
 
 #ifdef WITH_MPI
   
-  const struct engine *e = r->e;
+  struct engine *e = r->e;
   
   if (r->id != 0)
     return;
   if (r->send != 0)
     return;
 
-  MPI_Allreduce(nmass, nmass, 2, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
+  MPI_Allreduce(e->nmass, e->nmass, 2, MPI_DOUBLE, MPI_MAX, MPI_COMM_WORLD);
   r->send ++;
 
 #endif

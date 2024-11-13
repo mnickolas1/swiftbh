@@ -4091,5 +4091,5 @@ void jet_out(struct engine *e, int myrank){
   MPI_Allreduce(&e->energy, &e->energy, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 #endif
   if (myrank == 0) 
-    printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass, e->energy)
+    printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass, e->energy);
 }

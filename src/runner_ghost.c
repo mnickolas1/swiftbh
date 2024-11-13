@@ -1719,7 +1719,7 @@ void runner_do_rt_ghost2(struct runner *r, struct cell *c, int timer) {
  */
 void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
-  const struct engine *e = r->e;
+  struct engine *e = r->e;
   struct part *restrict parts = c->hydro.parts;
   
   double bh_des_ngb_mass = 20;
