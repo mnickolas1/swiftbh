@@ -1866,25 +1866,5 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
     /* Be clean */
     free(left);
     free(right);
-    
-#ifdef WITH_MPI
-    /* Loop over the parts in this cell. */
-    for (int i = 0; i < c->hydro.count; i++) {
-
-      /* Get a direct pointer on the part. */
-      struct part *p = &parts[i];
-      double nmass = p->feedback_loop.nmass;
-                 
-      /* get jet particles */
-      if (p->flag == 1e6) {
-
-        if (p->x[2] > e->s->dim[2]/2) 
-          e->nmass[0] = nmass;
-
-        if (p->x[2] < e->s->dim[2]/2)
-          e->nmass[1] = nmass;
-      }
-    }
-#endif
   }
 }

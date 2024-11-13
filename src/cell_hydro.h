@@ -114,9 +114,6 @@ struct cell_hydro {
     /*! Jets ghost */
     struct task *jets_ghost;
 
-    /*! Jet task for sending virtual particles*/
-    struct task *send_parts;
-
     /*! Task for neighbour feedback */
     struct link *feedback_loop_density;
 

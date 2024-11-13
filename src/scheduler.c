@@ -2327,9 +2327,6 @@ void scheduler_reweight(struct scheduler *s, int verbose) {
       case task_type_jets_ghost:
         cost = wscale * count_i;
         break;
-      case task_type_send_parts:
-        cost = wscale;
-        break;
       case task_type_star_formation:
         cost = wscale * (count_i + scount_i);
         break;

@@ -1447,7 +1447,7 @@ void partition_gather_weights(void *map_data, int num_elements,
         t->type == task_type_sink_formation || t->type == task_type_rt_ghost1 ||
         t->type == task_type_rt_ghost2 || t->type == task_type_rt_tchem || 
         t->type == task_type_kick_virtual_parts || t->type == task_type_let_interact || 
-        t->type == task_type_jets_ghost || t->type == task_type_send_parts) {
+        t->type == task_type_jets_ghost) {
 
       /* Particle updates add only to vertex weight. */
       if (vweights) atomic_add_d(&weights_v[cid], w);
@@ -2396,7 +2396,7 @@ static void check_weights(struct task *tasks, int nr_tasks,
         t->type == task_type_sink_formation || t->type == task_type_rt_ghost1 ||
         t->type == task_type_rt_ghost2 || t->type == task_type_rt_tchem ||
         t->type == task_type_kick_virtual_parts || t->type == task_type_let_interact || 
-        t->type == task_type_jets_ghost || t->type == task_type_send_parts)  {
+        t->type == task_type_jets_ghost)  {
 
       /* Particle updates add only to vertex weight. */
       if (vweights) weights_v[cid] += w;
