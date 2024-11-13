@@ -690,6 +690,10 @@ double xyz[3];
 double nmass[2];
 double mass;
 double energy;
+#ifdef WITH_MPI
+double mass_total;
+double energy_total;
+#endif
 };
 
 /* Function prototypes, engine.c. */

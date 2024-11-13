@@ -4084,12 +4084,16 @@ void jet_out(struct engine *e, int myrank){
   
   if(e->feedback_flag > 0){
     e->feedback_flag = -1;
-    e->feedback_count++;
-  }  
+    e->feedback_count++;  
 #ifdef WITH_MPI
-  MPI_Allreduce(&e->mass, &e->mass, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);   
-  MPI_Allreduce(&e->energy, &e->energy, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
-#endif
+  MPI_Allreduce(&e->mass, &e->mass_total, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);   
+  MPI_Allreduce(&e->energy, &e->energy_total, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  if (myrank == 0) 
+    printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass_total, e->energy_total);
+  e->mass = e->energy = e->nmass[0] = e->nmass[1] = 0;
+#else
   if (myrank == 0) 
     printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass, e->energy);
+#endif
+  }
 }
