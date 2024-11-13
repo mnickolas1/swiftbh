@@ -88,6 +88,10 @@ struct runner {
   struct cache cj_cache;
 #endif
 
+#ifdef WITH_MPI
+  int send;
+#endif
+
 #ifdef SWIFT_DEBUG_CHECKS
   /*! Pointer to the task this runner is currently performing */
   const struct task *t;
@@ -170,6 +174,8 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c);
 void runner_do_let_interact(struct runner *r, struct cell *c);
 
 void runner_do_jets_ghost(struct runner *r, struct cell *c);
+
+void runner_do_send_virtual_parts(struct runner *r, struct cell *c);
 
 void *runner_main(void *data);
 

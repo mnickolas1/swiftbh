@@ -125,6 +125,7 @@ enum task_types {
   task_type_kick_virtual_parts,
   task_type_let_interact,
   task_type_jets_ghost,
+  task_type_send_parts,
   task_type_count
 } __attribute__((packed));
 

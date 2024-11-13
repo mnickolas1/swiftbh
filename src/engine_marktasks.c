@@ -1644,6 +1644,10 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
       scheduler_activate(s, t);
     }
 
+    else if (t_type == task_type_send_parts) {
+      scheduler_activate(s, t);
+    }
+
     /* Subgrid tasks: star formation */
     else if (t_type == task_type_star_formation) {
       if (cell_is_active_hydro(t->ci, e)) {

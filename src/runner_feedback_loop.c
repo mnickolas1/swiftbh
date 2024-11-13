@@ -29,6 +29,7 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
 
   m = pj->mass;
   
+#ifdef WITH_MPI
   if(pi->x[2] > e->s->dim[2]/2) {
     dm = Mj * m/e->nmass[0];
     dE =  Fkin * m/e->nmass[0];
@@ -37,6 +38,10 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
     dm = Mj * m/e->nmass[1];
     dE =  Fkin * m/e->nmass[1];
   }
+#else
+  dm = Mj * m/pi->feedback_loop.nmass;
+  dE =  Fkin * m/pi->feedback_loop.nmass; 
+#endif
   
   pj->mass += dm;
       

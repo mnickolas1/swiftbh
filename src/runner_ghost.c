@@ -1867,6 +1867,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
     free(left);
     free(right);
     
+#ifdef WITH_MPI
     /* Loop over the parts in this cell. */
     for (int i = 0; i < c->hydro.count; i++) {
 
@@ -1884,7 +1885,6 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
           e->nmass[1] = nmass;
       }
     }
-
-
+#endif
   }
 }

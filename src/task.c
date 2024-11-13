@@ -130,7 +130,8 @@ const char *taskID_names[task_type_count] = {
     "rt_collect_times",
     "kick_virtual_parts",
     "let_interact",
-    "jets_ghost"
+    "jets_ghost",
+    "send_parts"
 };
 
 /* Sub-task type names. */
