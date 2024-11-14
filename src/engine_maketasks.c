@@ -120,6 +120,7 @@ void engine_addtasks_send_gravity(struct engine *e, struct cell *ci,
 #endif
 }
 
+/* Add send tasks for the virtual particles and hydro pairs to a hierarchy of cells. */
 void engine_addtasks_send_virtual_parts(struct engine *e, struct cell *ci,
                                 struct cell *cj, struct task *t_virtual_parts_ngb) {
 #ifdef WITH_MPI
@@ -162,6 +163,7 @@ void engine_addtasks_send_virtual_parts(struct engine *e, struct cell *ci,
 #endif 
 }
 
+/* Add receive tasks for the virtual particles and hydro pairs to a hierarchy of cells. */
 void engine_addtasks_recv_virtual_parts(struct engine *e, struct cell *c, struct task *t_virtual_parts_ngb) {
   
   #ifdef WITH_MPI
@@ -4484,6 +4486,11 @@ void engine_addtasks_send_mapper(void *map_data, int num_elements,
     }
 #endif
 
+    /* Add the send virtual parts tasks for the cells in the proxy that have a hydro
+     * connection. */
+    if ((e->policy & engine_policy_hydro) && (type & proxy_cell_type_hydro))
+      engine_addtasks_send_virtual_parts(e, ci, cj, NULL);
+
     /* Add the send tasks for the cells in the proxy that have a hydro
      * connection. */
     if ((e->policy & engine_policy_hydro) && (type & proxy_cell_type_hydro))
@@ -4579,6 +4586,11 @@ void engine_addtasks_recv_mapper(void *map_data, int num_elements,
       }
     }
 #endif
+    
+    /* Add the recv virtual parts tasks for the cells in the proxy that have a hydro
+     * connection. */
+    if ((e->policy & engine_policy_hydro) && (type & proxy_cell_type_hydro))
+      engine_addtasks_recv_virtual_parts(e, ci, NULL);
 
     /* Add the recv tasks for the cells in the proxy that have a hydro
      * connection. */

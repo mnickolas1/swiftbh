@@ -1624,6 +1624,8 @@ void engine_skip_force_and_kick(struct engine *e) {
         t->type == task_type_rt_ghost2 || t->type == task_type_rt_tchem ||
         t->type == task_type_rt_advance_cell_time ||
         t->type == task_type_neutrino_weight || t->type == task_type_csds ||
+        t->type == task_type_kick_virtual_parts || t->type == task_type_let_interact || 
+        t->type == task_type_jets_ghost ||
         t->subtype == task_subtype_force ||
         t->subtype == task_subtype_limiter ||
         t->subtype == task_subtype_gradient ||
@@ -1647,7 +1649,10 @@ void engine_skip_force_and_kick(struct engine *e) {
         t->subtype == task_subtype_spart_prep2 ||
         t->subtype == task_subtype_sf_counts ||
         t->subtype == task_subtype_rt_gradient ||
-        t->subtype == task_subtype_rt_transport)
+        t->subtype == task_subtype_rt_transport ||
+        t->subtype == task_subtype_feedback_loop_density ||
+        t->subtype == task_subtype_feedback_loop_feedback ||
+        t->subtype == task_subtype_virtual_parts_ngb)
       t->skip = 1;
   }
 

@@ -1710,6 +1710,8 @@ int cell_unskip_hydro_tasks(struct cell *c, struct scheduler *s) {
           if (ci_active) {
             scheduler_activate_recv(s, ci->mpi.recv, task_subtype_rho);
 
+            scheduler_activate_recv(s, ci->mpi.recv, task_subtype_virtual_parts_ngb);
+
 #ifdef EXTRA_HYDRO_LOOP
             scheduler_activate_recv(s, ci->mpi.recv, task_subtype_gradient);
 #endif
@@ -1756,6 +1758,9 @@ int cell_unskip_hydro_tasks(struct cell *c, struct scheduler *s) {
           /* If the local cell is also active, more stuff will be needed. */
           if (cj_active) {
             scheduler_activate_send(s, cj->mpi.send, task_subtype_rho,
+                                    ci_nodeID);
+
+            scheduler_activate_send(s, cj->mpi.send, task_subtype_virtual_parts_ngb,
                                     ci_nodeID);
 
 #ifdef EXTRA_HYDRO_LOOP
@@ -1809,6 +1814,8 @@ int cell_unskip_hydro_tasks(struct cell *c, struct scheduler *s) {
           if (cj_active) {
             scheduler_activate_recv(s, cj->mpi.recv, task_subtype_rho);
 
+            scheduler_activate_recv(s, cj->mpi.recv, task_subtype_virtual_parts_ngb);
+
 #ifdef EXTRA_HYDRO_LOOP
             scheduler_activate_recv(s, cj->mpi.recv, task_subtype_gradient);
 #endif
@@ -1850,6 +1857,9 @@ int cell_unskip_hydro_tasks(struct cell *c, struct scheduler *s) {
           if (ci_active) {
 
             scheduler_activate_send(s, ci->mpi.send, task_subtype_rho,
+                                    cj_nodeID);
+                                      
+            scheduler_activate_send(s, ci->mpi.send, task_subtype_virtual_parts_ngb,
                                     cj_nodeID);
 
 #ifdef EXTRA_HYDRO_LOOP

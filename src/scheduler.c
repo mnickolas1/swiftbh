@@ -2597,7 +2597,8 @@ void scheduler_enqueue(struct scheduler *s, struct task *t) {
                    t->subtype == task_subtype_gradient ||
                    t->subtype == task_subtype_rt_gradient ||
                    t->subtype == task_subtype_rt_transport ||
-                   t->subtype == task_subtype_part_prep1) {
+                   t->subtype == task_subtype_part_prep1 ||
+                   t->subtype == task_subtype_virtual_parts_ngb) {
 
           count = t->ci->hydro.count;
           size = count * sizeof(struct part);
@@ -2696,7 +2697,8 @@ void scheduler_enqueue(struct scheduler *s, struct task *t) {
                    t->subtype == task_subtype_gradient ||
                    t->subtype == task_subtype_rt_gradient ||
                    t->subtype == task_subtype_rt_transport ||
-                   t->subtype == task_subtype_part_prep1) {
+                   t->subtype == task_subtype_part_prep1 ||
+                   t->subtype == task_subtype_virtual_parts_ngb) {
 
           count = t->ci->hydro.count;
           size = count * sizeof(struct part);
