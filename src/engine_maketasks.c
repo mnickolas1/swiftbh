@@ -120,6 +120,81 @@ void engine_addtasks_send_gravity(struct engine *e, struct cell *ci,
 #endif
 }
 
+void engine_addtasks_send_virtual_parts(struct engine *e, struct cell *ci,
+                                struct cell *cj, struct task *t_virtual_parts_ngb) {
+#ifdef WITH_MPI
+  struct link *l = NULL;
+  struct scheduler *s = &e->sched;
+  const int nodeID = cj->nodeID;
+
+  /* Early abort (are we below the level where tasks are)? */
+  if (!cell_get_flag(ci, cell_flag_has_tasks)) return;
+
+  /* Check if any of the density tasks are for the target node. */
+  for (l = ci->hydro.feedback_loop_density; l != NULL; l = l->next)
+    if (l->t->ci->nodeID == nodeID ||
+        (l->t->cj != NULL && l->t->cj->nodeID == nodeID))
+      break;
+
+  /* If so, attach send tasks. */
+  if (l != NULL) {
+
+    /* Create the tasks and their dependencies? */
+    if (t_virtual_parts_ngb == NULL) {
+
+      /* Make sure this cell is tagged. */
+      cell_ensure_tagged(ci);
+
+      t_virtual_parts_ngb = scheduler_addtask(s, task_type_send, task_subtype_virtual_parts_ngb, ci->mpi.tag,
+                               0, ci, cj);
+
+      scheduler_addunlock(s, c->hydro.jets_ghost, t_virtual_parts_ngb);
+    }
+      engine_addlink(e, &ci->mpi.send, t_virtual_parts_ngb);
+  }
+  
+  /* Recurse? */
+  if (ci->split)
+    for (int k = 0; k < 8; k++)
+      if (ci->progeny[k] != NULL)
+        engine_addtasks_send_virtual_parts(
+            e, ci->progeny[k], cj, t_virtual_parts_ngb);
+#endif 
+}
+
+void engine_addtasks_recv_virtual_parts(struct engine *e, struct cell *c, struct task *t_virtual_parts_ngb) {
+  
+  #ifdef WITH_MPI
+  struct scheduler *s = &e->sched;
+
+  /* Early abort (are we below the level where tasks are)? */
+  if (!cell_get_flag(c, cell_flag_has_tasks)) return;
+
+  /* Have we reached a level where there are any hydro tasks ? */
+  if (t_virtual_parts_ngb == NULL && c->hydro.feedback_loop_density != NULL) {
+
+    /* Create the tasks. */
+    t_virtual_parts_ngb = scheduler_addtask(s, task_type_recv, task_subtype_virtual_parts_ngb, c->mpi.tag, 0,
+                             c, NULL);
+
+    scheduler_addunlock(s, c->hydro.jets_ghost, t_virtual_parts_ngb);
+
+    for (struct link *l = c->hydro.feedback_loop_feedback; l != NULL; l = l->next) 
+      scheduler_addunlock(s, t_virtual_parts_ngb, l->t);
+  }
+
+  if (t_virtual_parts_ngb != NULL)
+    engine_addlink(e, &c->mpi.recv, t_virtual_parts_ngb);
+ 
+  /* Recurse? */
+  if (c->split)
+    for (int k = 0; k < 8; k++)
+      if (c->progeny[k] != NULL)
+        engine_addtasks_recv_virtual_parts(e, c->progeny[k], t_virtual_parts_ngb);
+
+#endif
+}
+
 /**
  * @brief Add send tasks for the hydro pairs to a hierarchy of cells.
  *
