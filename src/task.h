@@ -167,7 +167,6 @@ enum task_subtypes {
   task_subtype_rt_transport,
   task_subtype_feedback_loop_density,
   task_subtype_feedback_loop_feedback,
-  task_subtype_virtual_parts_ngb,
   task_subtype_count
 } __attribute__((packed));
 

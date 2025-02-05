@@ -1651,8 +1651,7 @@ void engine_skip_force_and_kick(struct engine *e) {
         t->subtype == task_subtype_rt_gradient ||
         t->subtype == task_subtype_rt_transport ||
         t->subtype == task_subtype_feedback_loop_density ||
-        t->subtype == task_subtype_feedback_loop_feedback ||
-        t->subtype == task_subtype_virtual_parts_ngb)
+        t->subtype == task_subtype_feedback_loop_feedback)
       t->skip = 1;
   }
 
