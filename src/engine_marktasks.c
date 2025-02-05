@@ -1130,9 +1130,7 @@ void engine_marktasks_mapper(void *map_data, int num_elements,
         }
 #endif
       }
-
-      if (t->subtype == task_subtype_feedback_loop_density)
-
+      
       /* Only interested in stars_density tasks as of here. */
       else if (t->subtype == task_subtype_stars_density) {
 
