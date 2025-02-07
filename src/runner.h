@@ -175,8 +175,6 @@ void runner_do_let_interact(struct runner *r, struct cell *c);
 
 void runner_do_jets_ghost(struct runner *r, struct cell *c);
 
-void runner_do_send_virtual_parts(struct runner *r, struct cell *c);
-
 void *runner_main(void *data);
 
 ticks runner_get_active_time(const struct runner *restrict r);
