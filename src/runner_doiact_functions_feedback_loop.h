@@ -20,6 +20,9 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
     /* get jet particles */
     if(pi->flag == 1e6) {
 
+      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
+        continue;
+
       /* Get the particle position and radius. */
       double pix[3];
       for (int k = 0; k < 3; k++) pix[k] = pi->x[k];
@@ -74,6 +77,9 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     /* get jet particles */
     if(pi->flag == 1e6) {
 
+      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
+        continue;
+
       /* Get some additional information about pi */
       const float hi2 = hi * hi;
       const float pix = pi->x[0];
@@ -122,6 +128,9 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
           
     /* get jet particles */
     if(pj->flag == 1e6) {
+
+      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
+        continue;
 
       /* Get some additional information about pj */
       const float hj2 = hj * hj;

@@ -1722,8 +1722,8 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
   struct engine *e = r->e;
   struct part *restrict parts = c->hydro.parts;
   
-  double bh_des_ngb_mass = 20;
-  double BhMaxNgbMassDeviation = 10; 
+  double bh_des_ngb_mass = 10;
+  double BhMaxNgbMassDeviation = 2; 
   int count = 0;
 
   if (c->nodeID != e->nodeID)
@@ -1766,7 +1766,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
         double hsml = p->h;
         double nmass = p->feedback_loop.nmass;
-        double ncount = p->feedback_loop.ncount;
+        int ncount = p->feedback_loop.ncount;
                  
         /* get jet particles */
         if (p->flag == 1e6) {
@@ -1776,14 +1776,14 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
           if (p->x[2] < e->s->dim[2]/2)
             count = 1;
 
-          printf("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %f, Nmass: %f\n", num_reruns, hsml, ncount, nmass);
+          printf("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %d, Nmass: %f\n", num_reruns, hsml, ncount, nmass);
         
-          if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation) || nmass > (bh_des_ngb_mass + BhMaxNgbMassDeviation))
+          if(ncount < (bh_des_ngb_mass - BhMaxNgbMassDeviation) || ncount > (bh_des_ngb_mass + BhMaxNgbMassDeviation))
           {
             /* need to redo this particle */
             redo++;
 
-            if(nmass < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
+            if(ncount < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
               left[count] = max(hsml, left[count]);
             else
               {

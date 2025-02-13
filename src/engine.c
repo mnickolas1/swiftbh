@@ -4052,8 +4052,8 @@ void jet_in(struct engine *e, int myrank){
 
   const struct unit_system *us = e->internal_units;
 
-  double Pj = 3*pow(10,45)*pow(us->UnitTime_in_cgs,3)/us->UnitMass_in_cgs/pow(us->UnitLength_in_cgs,2);
-  double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
+  double Pj = 5*pow(10,45)*pow(us->UnitTime_in_cgs,3)/us->UnitMass_in_cgs/pow(us->UnitLength_in_cgs,2);
+  double Vj = 40 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
   double Mj = e->mjet; //*10^6 Solar Masses
 
   if((Pj * (e->time) >= e->feedback_count * Mj * Vj*Vj) && (e->feedback_flag < 0) && (e->count)){
@@ -4086,8 +4086,7 @@ void jet_out(struct engine *e, int myrank){
   if(e->feedback_flag > 0){
     e->feedback_flag = -1;
     e->feedback_count++;  
-
+  }
   if (myrank == 0) 
     printf("\n JETS: Mass given by jets = %e, Energy given by jets = %e \n", e->mass, e->energy);
-  }
 }

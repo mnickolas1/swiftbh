@@ -23,7 +23,7 @@ void runner_iact_feedback_loop_feedback(struct runner *r, struct part *pi, struc
 
   double m, p0, p1, dm, dE, E0, K0, U0, u0;
   double E, K, U, u, kick_vector[3];
-  double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs; 
+  double Vj = 40 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs; 
   double Mj = e->mjet;
   double Fkin = 1./2. * Mj * Vj * Vj; 
 

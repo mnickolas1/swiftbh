@@ -11,7 +11,7 @@ void runner_do_kick_virtual_parts(struct runner *r, struct cell *c){
   struct xpart *restrict xparts = c->hydro.xparts;
   const int count = c->hydro.count;
 
-  double Vj = 15 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
+  double Vj = 40 * pow(10,8)*us->UnitTime_in_cgs/us->UnitLength_in_cgs;
   //double dx, dy, dz;
 
   if(e->feedback_flag > 0) {  

@@ -138,12 +138,7 @@ struct part {
   
   int ncount;
   
-  double nmass;
-  
-  //int F;
-  //double FMass;
-  //double Fkin;
-  //double FMomentum[3];   
+  double nmass; 
 
   } feedback_loop;
 
