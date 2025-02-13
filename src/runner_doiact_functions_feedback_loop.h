@@ -129,7 +129,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     /* get jet particles */
     if(pj->flag == 1e6) {
 
-      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
+      if(pj->feedback_loop.ncount || pj->feedback_loop.nmass)
         continue;
 
       /* Get some additional information about pj */
