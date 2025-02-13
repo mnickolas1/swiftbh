@@ -9,13 +9,13 @@ InternalUnitSystem:
 # Parameters governing the time integration
 TimeIntegration:
   time_begin: 0.     # The starting time of the simulation (in internal units).
-  time_end:   0.065  # The end time of the simulation (in internal units).
+  time_end:   0.1  # The end time of the simulation (in internal units).
   dt_min:     1e-12  # The minimal time-step size of the simulation (in internal units).
   dt_max:     1e-2   # The maximal time-step size of the simulation (in internal units).
 
 # Parameters governing the snapshots
 Snapshots:
-  subdir:              output
+  subdir:              swift
   basename:            snap # Common part of the name of output files
   time_first:          0.    # Time of the first output (in internal units)
   delta_time:          5e-3  # Time difference between consecutive outputs (in internal units)
@@ -27,8 +27,11 @@ Statistics:
 
 # Parameters for the hydrodynamics scheme
 SPH:
-  resolution_eta:        1.2348      # Target smoothing length in units of the mean inter-particle separation (1.2348 == 48Ngbs with the cubic spline kernel).
+  resolution_eta:        1.2      # Target smoothing length in units of the mean inter-particle separation (1.2348 == 48Ngbs with the cubic spline kernel).
   CFL_condition:         0.1      # Courant-Friedrich-Levy condition for time integration.
+  particle_splitting:                 1
+  particle_splitting_mass_threshold:  0.4
+
 
 # Parameters related to the initial conditions
 InitialConditions:
@@ -44,14 +47,14 @@ CSDS:
   buffer_scale:	        10     # (Optional) When buffer size is too small, update it with required memory times buffer_scale
   
 Scheduler:  
-  max_top_level_cells:  50
+  max_top_level_cells:  25
   
 Restarts:
-  delta_hours:          1000
+  delta_hours:          10
   
 # External potential parameters
 ConstantPotential:
   g_cgs:                [0,0,0]
 JETS:  
-  count:                50000                   
-  mjet:                 1
+  count:                12500                   
+  mjet:                 0.04
