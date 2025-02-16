@@ -1751,6 +1751,9 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
         right[k] = 0.f;
       }
 
+    int update[2];
+    update[0] = update[1] = 0;
+
     /* While there are particles that need to be updated... */
     for (int num_reruns = 0, redo = 2; redo > 0 && num_reruns < 48;
          num_reruns++) {
@@ -1782,6 +1785,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
           {
             /* need to redo this particle */
             redo++;
+            update[count]++
 
             if(ncount < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
               left[count] = max(hsml, left[count]);
@@ -1823,8 +1827,16 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
       /* We now need to treat the particles whose smoothing length had not
         * converged again */
+      int f;
 
       if (redo > 0) {
+
+        if(update[0] && update[1])
+          f = 0;
+        else if(update[0] && !update[1])
+          f = 1;
+        else if(!update[0] && update[1])
+          f = 2;
 
         /* Climb up the cell hierarchy. */
         for (struct cell *finger = c; finger != NULL; finger = finger->parent) {
@@ -1834,34 +1846,44 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
             /* Self-interaction? */
             if (l->t->type == task_type_self)
-              runner_doself_feedback_loop_density(r, finger);
+              runner_doself_feedback_loop_density(r, finger, f);
 
             /* Otherwise, pair interaction? */
             else if (l->t->type == task_type_pair) {
 
               /* Left or right? */
               if (l->t->ci == finger)
-                runner_dopair_feedback_loop_density(r, finger, l->t->cj);
+                runner_dopair_feedback_loop_density(r, finger, l->t->cj, f);
               else
-                runner_dopair_feedback_loop_density(r, finger, l->t->ci);
+                runner_dopair_feedback_loop_density(r, finger, l->t->ci, f);
             }
 
             /* Otherwise, sub-self interaction? */
             else if (l->t->type == task_type_sub_self)
-              runner_dosub_self_feedback_loop_density(r, finger);
+              runner_dosub_self_feedback_loop_density(r, finger, f);
 
             /* Otherwise, sub-pair interaction? */
             else if (l->t->type == task_type_sub_pair) {
 
               /* Left or right? */
               if (l->t->ci == finger)
-                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->cj);
+                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->cj, f);
               else
-                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->ci);
+                 runner_dosub_pair_feedback_loop_density(r, finger, l->t->ci, f);
              }
           }
         }
       }
+
+     if(f == 0) {
+       update[0]--;
+       update[1]--;
+      }
+     else if(f == 1)
+       update[0]--;
+     else if(f == 2)
+       update[1]--;
+
     }  
     /* Be clean */
     free(left);

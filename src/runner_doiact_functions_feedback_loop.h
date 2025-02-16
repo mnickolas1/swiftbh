@@ -4,7 +4,9 @@
 
 #include "runner_doiact_feedback_loop.h"
 
-void DOSELF1_NEW(struct runner *r, struct cell *ci) {
+void DOSELF1_NEW(struct runner *r, struct cell *ci, int f) {
+
+  struct space *s = r->e->s;
 
   struct part *restrict parts = ci->hydro.parts;
   struct xpart *restrict xparts = ci->hydro.xparts;
@@ -20,14 +22,20 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
     /* get jet particles */
     if(pi->flag == 1e6) {
 
-      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
-        continue;
-
       /* Get the particle position and radius. */
       double pix[3];
       for (int k = 0; k < 3; k++) pix[k] = pi->x[k];
       const float hi = pi->h;
       const float hi2 = hi * hi;
+
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
+      if(f==1)
+        if(pix[2]<s->dim[2]/2)
+          continue;
+      if(f==2)
+        if(pix[2]>s->dim[2]/2)
+          continue;
+#endif
 
       /* Loop over the other particles .*/
       for (int pjd = 0; pjd < count; pjd++) {
@@ -56,8 +64,10 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci) {
   }     /* loop over all particles. */
 }
 
-void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
+void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int f) {
   
+  struct space *s = r->e->s;
+
   /* Get some useful values. */
   const int count_i = ci->hydro.count;
   const int count_j = cj->hydro.count;
@@ -77,14 +87,20 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     /* get jet particles */
     if(pi->flag == 1e6) {
 
-      if(pi->feedback_loop.ncount || pi->feedback_loop.nmass)
-        continue;
-
       /* Get some additional information about pi */
       const float hi2 = hi * hi;
       const float pix = pi->x[0];
       const float piy = pi->x[1];
       const float piz = pi->x[2];
+
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
+      if(f==1)
+        if(piz<s->dim[2]/2)
+          continue;
+      if(f==2)
+        if(piz>s->dim[2]/2)
+          continue;
+#endif
 
       /* Loop over the parts in cj. */
       for (int pjd = 0; pjd < count_j; pjd++) {
@@ -129,14 +145,20 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
     /* get jet particles */
     if(pj->flag == 1e6) {
 
-      if(pj->feedback_loop.ncount || pj->feedback_loop.nmass)
-        continue;
-
       /* Get some additional information about pj */
       const float hj2 = hj * hj;
       const float pjx = pj->x[0];
       const float pjy = pj->x[1];
       const float pjz = pj->x[2];
+
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
+      if(f==1)
+        if(pjz<s->dim[2]/2)
+          continue;
+      if(f==2)
+        if(pjz>s->dim[2]/2)
+          continue;
+#endif
 
       /* Loop over the parts in ci. */
       for (int pid = 0; pid < count_i; pid++) {
@@ -171,7 +193,7 @@ void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
   }     /* loop over the parts in cj. */
 }
 
-void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
+void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci, int f) {
    
   /* Should we even bother? */
   if (ci->hydro.count == 0) return;
@@ -182,19 +204,19 @@ void DOSUB_SELF1_NEW(struct runner *r, struct cell *ci) {
     /* Loop over all progeny. */
     for (int k = 0; k < 8; k++)
       if (ci->progeny[k] != NULL) {
-        DOSUB_SELF1_NEW(r, ci->progeny[k]);
+        DOSUB_SELF1_NEW(r, ci->progeny[k], f);
         for (int j = k + 1; j < 8; j++)
           if (ci->progeny[j] != NULL)
-            DOSUB_PAIR1_NEW(r, ci->progeny[k], ci->progeny[j]);
+            DOSUB_PAIR1_NEW(r, ci->progeny[k], ci->progeny[j], f);
       }
   }
 
   /* Otherwise, compute self-interaction. */
   else 
-    DOSELF1_NEW(r, ci);
+    DOSELF1_NEW(r, ci, f);
 }
 
-void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
+void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int f) {
   
   struct space *s = r->e->s;
 
@@ -213,11 +235,11 @@ void DOSUB_PAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj) {
       const int pid = csp->pairs[k].pid;
       const int pjd = csp->pairs[k].pjd;
       if (ci->progeny[pid] != NULL && cj->progeny[pjd] != NULL)
-        DOSUB_PAIR1_NEW(r, ci->progeny[pid], cj->progeny[pjd]);
+        DOSUB_PAIR1_NEW(r, ci->progeny[pid], cj->progeny[pjd], f);
     }
   }
 
   /* Otherwise, compute the pair directly. */
   else 
-    DOPAIR1_NEW(r, ci, cj);
+    DOPAIR1_NEW(r, ci, cj, f);
 }
