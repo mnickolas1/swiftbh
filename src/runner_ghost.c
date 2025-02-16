@@ -1785,7 +1785,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
           {
             /* need to redo this particle */
             redo++;
-            update[count]++
+            update[count]++;
 
             if(ncount < (bh_des_ngb_mass - BhMaxNgbMassDeviation))
               left[count] = max(hsml, left[count]);
@@ -1827,7 +1827,7 @@ void runner_do_jets_ghost(struct runner *r, struct cell *c) {
 
       /* We now need to treat the particles whose smoothing length had not
         * converged again */
-      int f;
+      int f = 0;
 
       if (redo > 0) {
 

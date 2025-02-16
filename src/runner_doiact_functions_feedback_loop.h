@@ -6,7 +6,9 @@
 
 void DOSELF1_NEW(struct runner *r, struct cell *ci, int f) {
 
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
   struct space *s = r->e->s;
+#endif
 
   struct part *restrict parts = ci->hydro.parts;
   struct xpart *restrict xparts = ci->hydro.xparts;
@@ -66,7 +68,9 @@ void DOSELF1_NEW(struct runner *r, struct cell *ci, int f) {
 
 void DOPAIR1_NEW(struct runner *r, struct cell *ci, struct cell *cj, int f) {
   
+#if (FUNCTION_TASK_LOOP == TASK_LOOP_FEEDBACK_LOOP_DENSITY)
   struct space *s = r->e->s;
+#endif
 
   /* Get some useful values. */
   const int count_i = ci->hydro.count;
