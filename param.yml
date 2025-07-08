@@ -48,6 +48,7 @@ Scheduler:
   
 Restarts:
   delta_hours:          1000
+  subdir:               restart
   
 # External potential parameters
 ConstantPotential:
