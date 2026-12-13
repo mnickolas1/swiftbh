@@ -1,6 +1,3 @@
-swiftbh
-=======
-
 [SWIFT](https://www.swiftsim.com/) with the jet feedback model of Maragkakis et al. (2026)
 
 Jets are launched by kicking tagged gas particles out from the centre of the box in opposite
