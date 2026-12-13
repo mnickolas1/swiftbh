@@ -1,7 +1,7 @@
 [SWIFT](https://www.swiftsim.com/) with the jet feedback model of Maragkakis et al. (2026)
 
 Jets are launched by kicking tagged gas particles out from the centre of the box in opposite
-directions, along an axis drawn within a cone, at fixed velocity. Events fire whenever the
+directions, along an axis drawn within a cone, at fixed velocity. Launch events fire whenever the
 integrated jet power exceeds the kinetic energy already injected.
 
 Paper: [On the consistency of jet feedback modelling across different astrophysics hydrodynamical
